@@ -18,9 +18,20 @@ dependencies = [
 
 [project.optional-dependencies]
 shap = ["shap"]
+dev = ["pytest", "ruff"]
 
 [project.scripts]
 epimodel = "epimodel.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

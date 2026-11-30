@@ -9,15 +9,15 @@ import importlib
 import runpy
 import sys
 
-# command -> (module, help, kind). "main" modules expose main(); "script"
+# command -> (module, help, kind). "main" modules expose main(); "main"
 # modules run their analysis at import time and are executed via runpy.
 COMMANDS = {
-    "seir": ("epimodel.seir", "Run SEIR simulations, scenarios, sensitivity, calibration", "main"),
-    "ml-classical": ("epimodel.ml.classical", "Per-disease ML models trained on SEIR output", "main"),
-    "ml-advanced": ("epimodel.ml.advanced", "Pooled GB / Ridge models, SHAP, partial dependence", "main"),
-    "forecast": ("epimodel.ml.forecast", "Scenario forecasts 2027-2035 and combined risk", "main"),
-    "explore": ("epimodel.data.exploration", "Exploratory analysis of COVID/SSA data", "script"),
-    "pdf": ("epimodel.data.pdf_sources", "Tables and plots from PDF-sourced data", "script"),
+    "seir": ("epimodel.pipelines.seir", "Run SEIR simulations, scenarios, sensitivity, calibration", "main"),
+    "ml-classical": ("epimodel.pipelines.ml_classical", "Per-disease ML models trained on SEIR output", "main"),
+    "ml-advanced": ("epimodel.pipelines.ml_advanced", "Pooled GB / Ridge models, SHAP, partial dependence", "main"),
+    "forecast": ("epimodel.pipelines.forecast", "Scenario forecasts 2027-2035 and combined risk", "main"),
+    "explore": ("epimodel.data.exploration", "Exploratory analysis of COVID/SSA data", "main"),
+    "pdf": ("epimodel.data.pdf_sources", "Tables and plots from PDF-sourced data", "main"),
 }
 PIPELINE = ["seir", "ml-classical", "ml-advanced", "forecast"]
 

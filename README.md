@@ -27,11 +27,27 @@ Set `EPIMODEL_HOME` to use a different root.
 
 ## Layout
 
+Dependencies point one way: `params → seir → ml → plotting → pipelines → cli`.
+Compute modules never import matplotlib.
+
 ```
 src/epimodel/
   paths.py        # OUT / DATA locations
-  seir.py         # parameters, ODE, simulation, calibration, plots
-  ml/             # classical.py, advanced.py, forecast.py
-  data/           # exploration.py, pdf_sources.py
+  params.py       # disease, vaccination, displacement, WASH, observed-case tables (data only)
+  scenarios.py    # HIST_YEARS, FORECAST_YEARS and the single SCENARIOS definition
+  seir.py         # ODE, effective parameters, simulation, sensitivity, calibration
+  ml/             # features.py, classical.py, advanced.py, forecast.py (compute only)
+  plotting/       # style.py (rcParams, palettes) + plot functions per stage
+  pipelines/      # one main() per CLI command; wires compute + plotting
+  data/           # exploration.py, pdf_sources.py (standalone exploratory scripts)
   cli.py          # `epimodel` entry point
+tests/            # pytest suite (python -m pytest)
+```
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check src tests
 ```
