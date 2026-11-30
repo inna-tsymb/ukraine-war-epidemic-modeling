@@ -215,7 +215,7 @@ def plot_seir_vs_ml_comparison(ml_preds, train_df, seir_ref):
     plt.suptitle(
         "Порівняння SEIR vs ML (Gradient Boosting): базовий сценарій 2027–2035", fontsize=13, y=1.01
     )
-    plt.tight_layout()
+    plt.tight_layout(rect=(0, 0.05, 1, 1))  # leave room for the shared legend
     plt.savefig(OUT / "seir_vs_ml_comparison.png", dpi=150, bbox_inches="tight")
     plt.close()
     print(f"  ✓ {OUT / 'seir_vs_ml_comparison.png'}")
