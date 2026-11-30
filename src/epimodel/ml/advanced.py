@@ -35,29 +35,13 @@ except ImportError:
     HAS_SHAP = False
     print("⚠ shap not installed. Run: pip install shap")
 
-sys.path.insert(0, str(Path(__file__).parent))
-try:
-    from seir_model import (
-        DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
-        WASH_DEFICIT, VACCINATION, REPORTING_FRACTION,
-        run_simulation, compute_effective_params
-    )
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).parent / "scripts"))
-    from seir_model import (
-        DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
-        WASH_DEFICIT, VACCINATION, REPORTING_FRACTION,
-        run_simulation, compute_effective_params
-    )
+from epimodel.seir import (
+    DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
+    WASH_DEFICIT, VACCINATION, REPORTING_FRACTION, INITIAL_IMMUNITY,
+    run_simulation, compute_effective_params,
+)
 
-OUT = Path(__file__).parent.parent / "outputs"
-DATA = Path(__file__).parent.parent / "data"
-# Fallback if run from project root
-if not (Path(__file__).parent.parent / "scripts").exists():
-    OUT = Path(__file__).parent / "outputs"
-    DATA = Path(__file__).parent / "data"
-OUT.mkdir(exist_ok=True)
-DATA.mkdir(exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 HIST_YEARS = list(range(2014, 2027))
 FORECAST_YEARS = list(range(2027, 2036))

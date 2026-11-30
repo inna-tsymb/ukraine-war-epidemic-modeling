@@ -37,10 +37,7 @@ warnings.filterwarnings('ignore')
 
 # ── Paths ───────────────────────────────────────────────────────────────
 # CHANGE THESE TO YOUR LOCAL PATHS
-OUT = Path("outputs")
-DATA = Path("data")
-OUT.mkdir(parents=True, exist_ok=True)
-DATA.mkdir(parents=True, exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 # ── Style ───────────────────────────────────────────────────────────────
 sns.set_theme(style="whitegrid", font_scale=1.1)
@@ -934,7 +931,7 @@ Data files in {DATA}/:
 
 Next steps for the paper:
   1. Download ACLED CSV (free registration) → merge with this analysis
-  2. Build SEIR model (scripts/seir_model.py)
+  2. Build SEIR model (epimodel seir)
   3. Sensitivity analysis: R_eff = f(vaccination, displacement, infrastructure)
   4. Scenario comparison: no intervention vs. emergency response
   5. Write manuscript following target journal guidelines

@@ -33,10 +33,7 @@ import pandas as pd
 from pathlib import Path
 import json
 
-OUT = Path("outputs")
-DATA = Path("data")
-OUT.mkdir(exist_ok=True)
-DATA.mkdir(exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 # ══════════════════════════════════════════════════════════════
 # A. POPULATION & DEMOGRAPHIC PARAMETERS
@@ -236,6 +233,17 @@ def seir_ode(y, t, beta, sigma, gamma, mu, N, omega=0):
     return [dSdt, dEdt, dIdt, dRdt]
 
 
+# Fraction immune at the start of the simulation (before vaccination decline)
+INITIAL_IMMUNITY = {
+    "measles": 0.945,      # Soviet-era high coverage; R_eff starts <1, crosses threshold ~2016-2017
+    "hepatitis_a": 0.50,   # natural immunity only, no routine vaccination
+    "pertussis": 0.90,     # moderate DTP coverage, waning immunity
+    "diphtheria": 0.95,    # higher than pertussis: toxoid immunity more durable
+    "cholera": 0.05,       # minimal natural immunity; no prior vaccination
+    "polio": 0.95,         # moderate from historical OPV campaigns, but waning
+}
+
+
 def compute_effective_params(disease_key, year, scenario="national"):
     """
     Compute time-varying β and γ based on war modifiers.
@@ -342,14 +350,6 @@ def run_simulation(disease_key, years, population, scenario="national",
     # --- Realistic initial immunity based on historical vaccination ---
     # Measles: 95% accounts for high Soviet-era + early independence coverage,
     # placing R_eff just below 1 so outbreak builds as immunity gaps accumulate
-    INITIAL_IMMUNITY = {
-        "measles": 0.945,      # Soviet-era high coverage; R_eff starts <1, crosses threshold ~2016-2017
-        "hepatitis_a": 0.50,   # natural immunity only, no routine vaccination
-        "pertussis": 0.90,     # moderate DTP coverage, waning immunity
-        "diphtheria": 0.95,    # higher than pertussis: toxoid immunity more durable
-        "cholera": 0.05,       # minimal natural immunity; no prior vaccination
-        "polio": 0.95,         # moderate from historical OPV campaigns, but waning
-    }
     base_immunity = INITIAL_IMMUNITY[disease_key]
 
     # Annual importation rate: simulates stochastic re-introduction
@@ -963,8 +963,6 @@ def calibrate_measles():
     else:
         calibrated_rf = REPORTING_FRACTION["measles"]
 
-    REPORTING_FRACTION["measles"] = calibrated_rf
-
     # Build calibration table
     rows = []
     for y in years:
@@ -1031,7 +1029,7 @@ def plot_calibration(cal_df):
     ax2.xaxis.set_major_formatter(mticker.EngFormatter())
 
     plt.suptitle(f'Measles Model Calibration — Reporting Fraction = '
-                 f'{REPORTING_FRACTION["measles"]:.3f}', fontsize=12, y=1.02)
+                 f'{cal_df["Reporting_fraction"].iloc[0]:.3f}', fontsize=12, y=1.02)
     plt.tight_layout()
     plt.savefig(OUT / "calibration_measles.png", bbox_inches="tight", dpi=150)
     plt.close()

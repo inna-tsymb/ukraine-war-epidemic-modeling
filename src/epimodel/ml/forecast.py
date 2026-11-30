@@ -27,27 +27,13 @@ from pathlib import Path
 from itertools import combinations
 
 # Add parent for SEIR model imports
-sys.path.insert(0, str(Path(__file__).parent))
-from seir_model import (
+from epimodel.seir import (
     DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
-    WASH_DEFICIT, VACCINATION, REPORTING_FRACTION,
-    run_simulation, compute_effective_params
+    WASH_DEFICIT, VACCINATION, REPORTING_FRACTION, INITIAL_IMMUNITY,
+    run_simulation, compute_effective_params,
 )
 
-# Must match INITIAL_IMMUNITY in seir_model.py
-INITIAL_IMMUNITY = {
-    "measles": 0.945,
-    "hepatitis_a": 0.50,
-    "pertussis": 0.90,
-    "diphtheria": 0.95,
-    "cholera": 0.05,
-    "polio": 0.95,
-}
-
-OUT = Path(__file__).parent.parent / "outputs"
-DATA = Path(__file__).parent.parent / "data"
-OUT.mkdir(exist_ok=True)
-DATA.mkdir(exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 # ══════════════════════════════════════════════════════════════
 # A. FUTURE SCENARIO DEFINITIONS (2027-2035)

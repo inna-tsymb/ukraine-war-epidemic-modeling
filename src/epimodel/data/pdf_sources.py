@@ -20,10 +20,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-OUT = Path("outputs")
-DATA = Path("data")
-OUT.mkdir(exist_ok=True)
-DATA.mkdir(exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 # ══════════════════════════════════════════════════════════════
 # 1. WHO MEMBER STATES BRIEFING — 18 MARCH 2026

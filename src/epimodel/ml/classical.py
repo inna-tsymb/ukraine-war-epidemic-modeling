@@ -31,27 +31,13 @@ from sklearn.model_selection import LeaveOneOut, cross_val_score
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, str(Path(__file__).parent))
+from epimodel.seir import (
+    DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
+    WASH_DEFICIT, VACCINATION, REPORTING_FRACTION, INITIAL_IMMUNITY,
+    run_simulation, compute_effective_params,
+)
 
-# Try importing from seir_model in scripts/ subdir
-try:
-    from seir_model import (
-        DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
-        WASH_DEFICIT, VACCINATION, REPORTING_FRACTION,
-        run_simulation, compute_effective_params
-    )
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).parent / "scripts"))
-    from seir_model import (
-        DISEASES, POP_2024, DISPLACEMENT, HEALTHCARE_DISRUPTION,
-        WASH_DEFICIT, VACCINATION, REPORTING_FRACTION,
-        run_simulation, compute_effective_params
-    )
-
-OUT = Path(__file__).parent.parent / "outputs"
-DATA = Path(__file__).parent.parent / "data"
-OUT.mkdir(exist_ok=True)
-DATA.mkdir(exist_ok=True)
+from epimodel.paths import OUT, DATA
 
 # ══════════════════════════════════════════════════════════════
 # A. SCENARIO DEFINITIONS (same as ml_forecast.py)
