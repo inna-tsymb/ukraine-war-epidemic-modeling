@@ -22,19 +22,12 @@ from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import LeaveOneOut
 
-from epimodel.ml.features import FEATURE_COLS
+from epimodel.ml.features import FEATURE_BASE, FEATURE_COLS, historical_rows, scenario_rows
 from epimodel.params import (
     DISEASES,
-    DISPLACEMENT,
-    HEALTHCARE_DISRUPTION,
-    POP_2024,
-    REPORTING_FRACTION,
-    VACCINATION,
-    WASH_DEFICIT,
 )
 from epimodel.paths import DATA
-from epimodel.scenarios import FORECAST_YEARS, HIST_YEARS, SCENARIOS
-from epimodel.seir import compute_effective_params, run_simulation
+from epimodel.scenarios import FORECAST_YEARS, SCENARIOS
 
 warnings.filterwarnings("ignore")
 
@@ -44,104 +37,22 @@ def build_training_data():
     Extract features and targets from SEIR historical simulations (2014-2026).
     Each row = one disease × one year.
     """
-    rows = []
-
-    for dk in DISEASES:
-        disease = DISEASES[dk]
-        rf = REPORTING_FRACTION.get(dk, 0.1)
-        vax_key = disease["vaccine_key"]
-
-        # Run historical simulation
-        df = run_simulation(dk, HIST_YEARS, POP_2024, initial_infected=10)
-        yearly = df.groupby("year")["new_infections"].sum()
-
-        for y in HIST_YEARS:
-            params = compute_effective_params(dk, y)
-
-            # Features
-            disp = DISPLACEMENT.get(y, 0.03)
-            wash = WASH_DEFICIT.get(y, 0.02)
-            health = HEALTHCARE_DISRUPTION.get(y, 0.02)
-            vax_cov = VACCINATION.get(vax_key, {}).get(y, 80) / 100.0 if vax_key else 0.0
-            r_eff = params["R_eff"]
-
-            # Target
-            infections = yearly.get(y, 0)
-            reported = infections * rf
-
-            # War period indicator
-            if y < 2014:
-                period = 0
-            elif y <= 2019:
-                period = 0  # pre-war/Donbas
-            elif y <= 2021:
-                period = 1  # COVID
-            elif y == 2022:
-                period = 2  # invasion
-            else:
-                period = 3  # ongoing war
-
-            rows.append(
-                {
-                    "disease": dk,
-                    "disease_uk": disease["name_uk"],
-                    "year": y,
-                    "displacement": disp,
-                    "wash_deficit": wash,
-                    "healthcare_disruption": health,
-                    "vaccination_coverage": vax_cov,
-                    "R_eff": r_eff,
-                    "war_period": period,
-                    "reported_cases": reported,
-                    "total_infections": infections,
-                }
-            )
-
-    return pd.DataFrame(rows)
+    rows = [row for dk in DISEASES for row in historical_rows(dk)]
+    cols = [
+        "disease",
+        "disease_uk",
+        "year",
+        *FEATURE_BASE,
+        "war_period",
+        "reported_cases",
+        "total_infections",
+    ]
+    return pd.DataFrame(rows)[cols]
 
 
 def build_scenario_features(disease_key, scenario_key):
     """Build feature rows for forecast years under a given scenario."""
-    disease = DISEASES[disease_key]
-    vax_key = disease["vaccine_key"]
-    sc = SCENARIOS[scenario_key]
-    rows = []
-
-    for y in FORECAST_YEARS:
-        disp = sc["displacement"][y]
-        wash = sc["wash_deficit"][y]
-        health = sc["healthcare_disruption"][y]
-
-        # Vaccination: apply modifier to last known coverage
-        if vax_key and vax_key in VACCINATION:
-            base_cov = VACCINATION[vax_key].get(2026, VACCINATION[vax_key].get(2025, 85))
-            vax_cov = min(0.99, (base_cov * sc["vaccination_modifier"]) / 100.0)
-        else:
-            vax_cov = 0.0
-
-        # Approximate R_eff for forecast (use compute_effective_params with patched globals)
-        # Simplified: scale from last known R_eff by relative change in modifiers
-        last_r_eff = compute_effective_params(disease_key, 2026)["R_eff"]
-        # Scale R_eff by displacement/WASH/healthcare changes relative to 2026
-        disp_2026 = DISPLACEMENT.get(2026, 0.094)
-        wash_2026 = WASH_DEFICIT.get(2026, 0.06)
-        scale = (1 + 0.3 * disp + 0.5 * wash) / (1 + 0.3 * disp_2026 + 0.5 * wash_2026)
-        r_eff_approx = last_r_eff * scale
-
-        rows.append(
-            {
-                "disease": disease_key,
-                "year": y,
-                "displacement": disp,
-                "wash_deficit": wash,
-                "healthcare_disruption": health,
-                "vaccination_coverage": vax_cov,
-                "R_eff": r_eff_approx,
-                "war_period": 3,  # all forecast = war period
-            }
-        )
-
-    return pd.DataFrame(rows)
+    return pd.DataFrame(scenario_rows(disease_key, scenario_key))
 
 
 def train_per_disease_models(train_df):
