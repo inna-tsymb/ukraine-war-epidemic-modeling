@@ -12,7 +12,6 @@ Scenarios:
 
 Author: Кучерова І.Б., ЦГЗ МОЗ України"""
 
-
 import warnings
 from contextlib import contextmanager
 
@@ -164,18 +163,23 @@ def compute_combined_risk():
                 if true_reff > 1.0:
                     above_threshold.append(dk)
 
-            results.append({
-                "scenario": sc["name"],
-                "year": y,
-                "n_above_threshold": len(above_threshold),
-                "diseases_above": ", ".join(above_threshold) if above_threshold else "none",
-                **{f"R_eff_{dk}": r_effs[dk] for dk in diseases},
-            })
+            results.append(
+                {
+                    "scenario": sc["name"],
+                    "year": y,
+                    "n_above_threshold": len(above_threshold),
+                    "diseases_above": ", ".join(above_threshold) if above_threshold else "none",
+                    **{f"R_eff_{dk}": r_effs[dk] for dk in diseases},
+                }
+            )
 
         # Restore
-        DISPLACEMENT.clear(); DISPLACEMENT.update(orig_displ)
-        HEALTHCARE_DISRUPTION.clear(); HEALTHCARE_DISRUPTION.update(orig_health)
-        WASH_DEFICIT.clear(); WASH_DEFICIT.update(orig_wash)
+        DISPLACEMENT.clear()
+        DISPLACEMENT.update(orig_displ)
+        HEALTHCARE_DISRUPTION.clear()
+        HEALTHCARE_DISRUPTION.update(orig_health)
+        WASH_DEFICIT.clear()
+        WASH_DEFICIT.update(orig_wash)
 
     return pd.DataFrame(results)
 
@@ -194,18 +198,20 @@ def generate_forecast_summary():
             peak_year = peak_year_data.idxmax() if len(peak_year_data) > 0 else None
             peak_cases = peak_year_data.max() if len(peak_year_data) > 0 else 0
 
-            rows.append({
-                "Disease": d["name"],
-                "Disease_uk": d["name_uk"],
-                "Scenario": sc["name_uk"],
-                "Total_infections_2027_2035": int(total_infections),
-                "Total_reported_2027_2035": int(total_reported),
-                "Peak_year": peak_year,
-                "Peak_reported_cases": int(peak_cases),
-                "CFR_baseline": d["cfr"],
-                "Est_deaths_baseline": int(total_reported * d["cfr"]),
-                "Est_deaths_disrupted": int(total_reported * d["cfr_disrupted"]),
-            })
+            rows.append(
+                {
+                    "Disease": d["name"],
+                    "Disease_uk": d["name_uk"],
+                    "Scenario": sc["name_uk"],
+                    "Total_infections_2027_2035": int(total_infections),
+                    "Total_reported_2027_2035": int(total_reported),
+                    "Peak_year": peak_year,
+                    "Peak_reported_cases": int(peak_cases),
+                    "CFR_baseline": d["cfr"],
+                    "Est_deaths_baseline": int(total_reported * d["cfr"]),
+                    "Est_deaths_disrupted": int(total_reported * d["cfr_disrupted"]),
+                }
+            )
 
     summary = pd.DataFrame(rows)
     summary.to_csv(DATA / "forecast_summary.csv", index=False)

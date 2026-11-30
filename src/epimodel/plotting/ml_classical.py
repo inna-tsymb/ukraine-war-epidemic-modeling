@@ -1,6 +1,5 @@
 """Plotting functions for ml_classical."""
 
-
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
@@ -47,20 +46,25 @@ def plot_feature_importance(models):
         ax.set_title(DISEASES[dk]["name_uk"], fontsize=10)
 
         for j, f in enumerate(FEATURE_COLS):
-            all_importances.append({
-                "disease": dk,
-                "disease_uk": DISEASES[dk]["name_uk"],
-                "feature": f,
-                "feature_uk": FEATURE_LABELS_UK.get(f, f),
-                "importance": importances[j],
-            })
+            all_importances.append(
+                {
+                    "disease": dk,
+                    "disease_uk": DISEASES[dk]["name_uk"],
+                    "feature": f,
+                    "feature_uk": FEATURE_LABELS_UK.get(f, f),
+                    "importance": importances[j],
+                }
+            )
 
     for j in range(n, len(axes)):
         axes[j].set_visible(False)
 
-    plt.suptitle("Важливість факторів руйнування інфраструктури\n"
-                 "для прогнозу захворюваності (Gradient Boosting)",
-                 fontsize=13, y=1.02)
+    plt.suptitle(
+        "Важливість факторів руйнування інфраструктури\n"
+        "для прогнозу захворюваності (Gradient Boosting)",
+        fontsize=13,
+        y=1.02,
+    )
     plt.tight_layout()
     plt.savefig(OUT / "ml_feature_importance.png", dpi=150, bbox_inches="tight")
     plt.close()
@@ -74,8 +78,10 @@ def plot_feature_importance(models):
     ax.set_yticks(range(len(agg)))
     ax.set_yticklabels(agg.index, fontsize=10)
     ax.set_xlabel("Середня важливість ознаки (всі хвороби)")
-    ax.set_title("Агреговані фактори ризику: вплив руйнування інфраструктури\n"
-                 "на захворюваність (Gradient Boosting, 6 хвороб)")
+    ax.set_title(
+        "Агреговані фактори ризику: вплив руйнування інфраструктури\n"
+        "на захворюваність (Gradient Boosting, 6 хвороб)"
+    )
     plt.tight_layout()
     plt.savefig(OUT / "ml_feature_importance_aggregated.png", dpi=150, bbox_inches="tight")
     plt.close()
@@ -96,16 +102,27 @@ def plot_ml_vs_seir(ml_preds, train_df):
 
         # Historical (training data)
         hist = train_df[train_df["disease"] == dk]
-        ax.plot(hist["year"], hist["reported_cases"], "k-", linewidth=1.5,
-                label="SEIR (історичні)", marker="o", markersize=3)
+        ax.plot(
+            hist["year"],
+            hist["reported_cases"],
+            "k-",
+            linewidth=1.5,
+            label="SEIR (історичні)",
+            marker="o",
+            markersize=3,
+        )
 
         # ML forecast per scenario
         for sc_key, sc in SCENARIOS.items():
-            ml_sc = ml_preds[(ml_preds["disease"] == dk) &
-                             (ml_preds["scenario_key"] == sc_key)]
-            ax.plot(ml_sc["year"], ml_sc["ml_predicted_cases"],
-                    color=sc["color"], linewidth=1.5, linestyle="--",
-                    label=sc["name_uk"] if i == 0 else None)
+            ml_sc = ml_preds[(ml_preds["disease"] == dk) & (ml_preds["scenario_key"] == sc_key)]
+            ax.plot(
+                ml_sc["year"],
+                ml_sc["ml_predicted_cases"],
+                color=sc["color"],
+                linewidth=1.5,
+                linestyle="--",
+                label=sc["name_uk"] if i == 0 else None,
+            )
 
         ax.axvline(x=2026.5, color="gray", linestyle=":", alpha=0.5)
         ax.set_title(DISEASES[dk]["name_uk"], fontsize=10)
@@ -115,10 +132,8 @@ def plot_ml_vs_seir(ml_preds, train_df):
     for j in range(len(diseases), len(axes)):
         axes[j].set_visible(False)
 
-    fig.legend(*axes[0].get_legend_handles_labels(),
-               loc="lower center", ncol=4, fontsize=9)
-    plt.suptitle("ML-прогноз (Gradient Boosting): захворюваність 2027–2035",
-                 fontsize=13, y=1.01)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=9)
+    plt.suptitle("ML-прогноз (Gradient Boosting): захворюваність 2027–2035", fontsize=13, y=1.01)
     plt.tight_layout()
     plt.savefig(OUT / "ml_forecast_all.png", dpi=150, bbox_inches="tight")
     plt.close()
@@ -130,7 +145,7 @@ def plot_seir_vs_ml_comparison(ml_preds, train_df):
     # Load SEIR forecast data
     seir_summary_path = DATA / "forecast_summary.csv"
     if not seir_summary_path.exists():
-        print("  ⚠ forecast_summary.csv not found — run ml_forecast.py first")
+        print("  ⚠ forecast_summary.csv not found — run `epimodel forecast` first")
         return
 
     seir_summary = pd.read_csv(seir_summary_path)
@@ -146,54 +161,74 @@ def plot_seir_vs_ml_comparison(ml_preds, train_df):
         disease = DISEASES[dk]
 
         # ML baseline
-        ml_bl = ml_preds[(ml_preds["disease"] == dk) &
-                          (ml_preds["scenario_key"] == "baseline")]
+        ml_bl = ml_preds[(ml_preds["disease"] == dk) & (ml_preds["scenario_key"] == "baseline")]
         ml_total = ml_bl["ml_predicted_cases"].sum()
 
         # SEIR baseline (from summary)
-        seir_row = seir_summary[(seir_summary["Disease"] == disease["name"]) &
-                                 (seir_summary["Scenario"] == "Базовий (війна продовжується)")]
+        seir_row = seir_summary[
+            (seir_summary["Disease"] == disease["name"])
+            & (seir_summary["Scenario"] == "Базовий (війна продовжується)")
+        ]
         seir_total = seir_row["Total_reported_2027_2035"].values[0] if len(seir_row) > 0 else 0
 
         # Historical
         hist = train_df[train_df["disease"] == dk]
-        ax.plot(hist["year"], hist["reported_cases"], "k-", linewidth=1.5,
-                label="SEIR (історичні)" if i == 0 else None, marker="o", markersize=3)
+        ax.plot(
+            hist["year"],
+            hist["reported_cases"],
+            "k-",
+            linewidth=1.5,
+            label="SEIR (історичні)" if i == 0 else None,
+            marker="o",
+            markersize=3,
+        )
 
         # ML forecast
-        ax.plot(ml_bl["year"], ml_bl["ml_predicted_cases"],
-                color="#1976D2", linewidth=2, linestyle="--",
-                label="ML (Gradient Boosting)" if i == 0 else None)
+        ax.plot(
+            ml_bl["year"],
+            ml_bl["ml_predicted_cases"],
+            color="#1976D2",
+            linewidth=2,
+            linestyle="--",
+            label="ML (Gradient Boosting)" if i == 0 else None,
+        )
 
         # SEIR forecast (re-run baseline)
         rf = REPORTING_FRACTION.get(dk, 0.1)
         seir_df = run_simulation(dk, list(range(2014, 2036)), POP_2024, initial_infected=10)
         seir_yearly = seir_df.groupby("year")["new_infections"].sum() * rf
         fore_years = [y for y in seir_yearly.index if y >= 2027]
-        ax.plot(fore_years, [seir_yearly[y] for y in fore_years],
-                color="#E53935", linewidth=2, linestyle="-.",
-                label="SEIR (прогноз)" if i == 0 else None)
+        ax.plot(
+            fore_years,
+            [seir_yearly[y] for y in fore_years],
+            color="#E53935",
+            linewidth=2,
+            linestyle="-.",
+            label="SEIR (прогноз)" if i == 0 else None,
+        )
 
         ax.axvline(x=2026.5, color="gray", linestyle=":", alpha=0.5)
         ax.set_title(f"{disease['name_uk']}", fontsize=10)
         ax.yaxis.set_major_formatter(mticker.EngFormatter())
         ax.tick_params(labelsize=8)
 
-        comparison_rows.append({
-            "disease": dk,
-            "disease_uk": disease["name_uk"],
-            "SEIR_total_2027_2035": int(seir_total),
-            "ML_total_2027_2035": int(ml_total),
-            "ratio_ML_SEIR": round(ml_total / max(seir_total, 1), 2),
-        })
+        comparison_rows.append(
+            {
+                "disease": dk,
+                "disease_uk": disease["name_uk"],
+                "SEIR_total_2027_2035": int(seir_total),
+                "ML_total_2027_2035": int(ml_total),
+                "ratio_ML_SEIR": round(ml_total / max(seir_total, 1), 2),
+            }
+        )
 
     for j in range(len(diseases), len(axes)):
         axes[j].set_visible(False)
 
-    fig.legend(*axes[0].get_legend_handles_labels(),
-               loc="lower center", ncol=3, fontsize=10)
-    plt.suptitle("Порівняння SEIR vs ML (Gradient Boosting): базовий сценарій 2027–2035",
-                 fontsize=13, y=1.01)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=10)
+    plt.suptitle(
+        "Порівняння SEIR vs ML (Gradient Boosting): базовий сценарій 2027–2035", fontsize=13, y=1.01
+    )
     plt.tight_layout()
     plt.savefig(OUT / "seir_vs_ml_comparison.png", dpi=150, bbox_inches="tight")
     plt.close()

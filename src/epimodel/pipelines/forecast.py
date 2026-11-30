@@ -1,6 +1,5 @@
 """Orchestration: run the forecast stage end-to-end."""
 
-
 from epimodel.ml.forecast import compute_combined_risk, generate_forecast_summary
 from epimodel.params import DISEASES
 from epimodel.paths import DATA, OUT
@@ -49,8 +48,17 @@ def main():
     # --- 6. Summary table ---
     print("\n[6/6] Forecast summary table...")
     summary = generate_forecast_summary()
-    print(summary[["Disease_uk", "Scenario", "Total_reported_2027_2035",
-                    "Peak_year", "Est_deaths_disrupted"]].to_string(index=False))
+    print(
+        summary[
+            [
+                "Disease_uk",
+                "Scenario",
+                "Total_reported_2027_2035",
+                "Peak_year",
+                "Est_deaths_disrupted",
+            ]
+        ].to_string(index=False)
+    )
 
     print("\n" + "=" * 60)
     print(f"DONE. {len(list(OUT.glob('forecast_*.png')))} forecast plots saved")

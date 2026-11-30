@@ -14,7 +14,6 @@ Target:   annual reported cases per disease
 
 Author: Кучерова І.Б., ЦГЗ МОЗ України"""
 
-
 import warnings
 
 import numpy as np
@@ -82,19 +81,21 @@ def build_training_data():
             else:
                 period = 3  # ongoing war
 
-            rows.append({
-                "disease": dk,
-                "disease_uk": disease["name_uk"],
-                "year": y,
-                "displacement": disp,
-                "wash_deficit": wash,
-                "healthcare_disruption": health,
-                "vaccination_coverage": vax_cov,
-                "R_eff": r_eff,
-                "war_period": period,
-                "reported_cases": reported,
-                "total_infections": infections,
-            })
+            rows.append(
+                {
+                    "disease": dk,
+                    "disease_uk": disease["name_uk"],
+                    "year": y,
+                    "displacement": disp,
+                    "wash_deficit": wash,
+                    "healthcare_disruption": health,
+                    "vaccination_coverage": vax_cov,
+                    "R_eff": r_eff,
+                    "war_period": period,
+                    "reported_cases": reported,
+                    "total_infections": infections,
+                }
+            )
 
     return pd.DataFrame(rows)
 
@@ -127,16 +128,18 @@ def build_scenario_features(disease_key, scenario_key):
         scale = (1 + 0.3 * disp + 0.5 * wash) / (1 + 0.3 * disp_2026 + 0.5 * wash_2026)
         r_eff_approx = last_r_eff * scale
 
-        rows.append({
-            "disease": disease_key,
-            "year": y,
-            "displacement": disp,
-            "wash_deficit": wash,
-            "healthcare_disruption": health,
-            "vaccination_coverage": vax_cov,
-            "R_eff": r_eff_approx,
-            "war_period": 3,  # all forecast = war period
-        })
+        rows.append(
+            {
+                "disease": disease_key,
+                "year": y,
+                "displacement": disp,
+                "wash_deficit": wash,
+                "healthcare_disruption": health,
+                "vaccination_coverage": vax_cov,
+                "R_eff": r_eff_approx,
+                "war_period": 3,  # all forecast = war period
+            }
+        )
 
     return pd.DataFrame(rows)
 
@@ -167,8 +170,12 @@ def train_per_disease_models(train_df):
         cv_preds = np.zeros(len(y))
         for train_idx, test_idx in loo.split(X):
             m = GradientBoostingRegressor(
-                n_estimators=100, max_depth=3, learning_rate=0.1,
-                min_samples_leaf=2, subsample=0.8, random_state=42,
+                n_estimators=100,
+                max_depth=3,
+                learning_rate=0.1,
+                min_samples_leaf=2,
+                subsample=0.8,
+                random_state=42,
             )
             m.fit(X[train_idx], y[train_idx])
             cv_preds[test_idx] = m.predict(X[test_idx])
@@ -178,18 +185,22 @@ def train_per_disease_models(train_df):
         r2 = r2_score(y, cv_preds)
 
         models[dk] = model
-        metrics.append({
-            "disease": dk,
-            "disease_uk": DISEASES[dk]["name_uk"],
-            "n_samples": len(y),
-            "MAE_LOO": round(mae, 1),
-            "R2_LOO": round(r2, 3),
-            "mean_cases": round(np.mean(y), 1),
-            "MAPE_LOO": round(100 * mae / max(np.mean(y), 1), 1),
-        })
+        metrics.append(
+            {
+                "disease": dk,
+                "disease_uk": DISEASES[dk]["name_uk"],
+                "n_samples": len(y),
+                "MAE_LOO": round(mae, 1),
+                "R2_LOO": round(r2, 3),
+                "mean_cases": round(np.mean(y), 1),
+                "MAPE_LOO": round(100 * mae / max(np.mean(y), 1), 1),
+            }
+        )
 
-        print(f"  {DISEASES[dk]['name_uk']:15s}  R²={r2:.3f}  MAE={mae:.0f}  "
-              f"MAPE={100*mae/max(np.mean(y),1):.0f}%")
+        print(
+            f"  {DISEASES[dk]['name_uk']:15s}  R²={r2:.3f}  MAE={mae:.0f}  "
+            f"MAPE={100 * mae / max(np.mean(y), 1):.0f}%"
+        )
 
     return models, pd.DataFrame(metrics)
 
@@ -206,14 +217,16 @@ def ml_forecast_scenarios(models, train_df):
             preds = np.maximum(preds, 0)  # non-negative
 
             for j, y in enumerate(FORECAST_YEARS):
-                all_predictions.append({
-                    "disease": dk,
-                    "disease_uk": DISEASES[dk]["name_uk"],
-                    "scenario": sc["name_uk"],
-                    "scenario_key": sc_key,
-                    "year": y,
-                    "ml_predicted_cases": preds[j],
-                })
+                all_predictions.append(
+                    {
+                        "disease": dk,
+                        "disease_uk": DISEASES[dk]["name_uk"],
+                        "scenario": sc["name_uk"],
+                        "scenario_key": sc_key,
+                        "year": y,
+                        "ml_predicted_cases": preds[j],
+                    }
+                )
 
     return pd.DataFrame(all_predictions)
 
@@ -224,20 +237,21 @@ def generate_ml_summary(ml_preds):
     for dk in DISEASES:
         d = DISEASES[dk]
         for sc_key, sc in SCENARIOS.items():
-            sc_data = ml_preds[(ml_preds["disease"] == dk) &
-                                (ml_preds["scenario_key"] == sc_key)]
+            sc_data = ml_preds[(ml_preds["disease"] == dk) & (ml_preds["scenario_key"] == sc_key)]
             total = sc_data["ml_predicted_cases"].sum()
             peak_year = sc_data.loc[sc_data["ml_predicted_cases"].idxmax(), "year"]
             peak_cases = sc_data["ml_predicted_cases"].max()
 
-            rows.append({
-                "Disease_uk": d["name_uk"],
-                "Scenario": sc["name_uk"],
-                "ML_total_2027_2035": int(total),
-                "ML_peak_year": int(peak_year),
-                "ML_peak_cases": int(peak_cases),
-                "Est_deaths_disrupted": int(total * d["cfr_disrupted"]),
-            })
+            rows.append(
+                {
+                    "Disease_uk": d["name_uk"],
+                    "Scenario": sc["name_uk"],
+                    "ML_total_2027_2035": int(total),
+                    "ML_peak_year": int(peak_year),
+                    "ML_peak_cases": int(peak_cases),
+                    "Est_deaths_disrupted": int(total * d["cfr_disrupted"]),
+                }
+            )
 
     summary = pd.DataFrame(rows)
     summary.to_csv(DATA / "ml_forecast_summary.csv", index=False)

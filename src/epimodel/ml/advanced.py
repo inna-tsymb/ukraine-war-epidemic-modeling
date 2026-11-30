@@ -9,7 +9,6 @@
 
 Author: Кучерова І.Б., ЦГЗ МОЗ України"""
 
-
 import warnings
 
 import numpy as np
@@ -68,20 +67,22 @@ def build_pooled_data():
             else:
                 period = 3
 
-            rows.append({
-                "disease": dk,
-                "disease_code": DISEASE_ENCODE[dk],
-                "disease_uk": disease["name_uk"],
-                "year": y,
-                "displacement": disp,
-                "wash_deficit": wash,
-                "healthcare_disruption": health,
-                "vaccination_coverage": vax_cov,
-                "R_eff": r_eff,
-                "war_period": period,
-                "reported_cases": reported,
-                "log_cases": np.log1p(reported),
-            })
+            rows.append(
+                {
+                    "disease": dk,
+                    "disease_code": DISEASE_ENCODE[dk],
+                    "disease_uk": disease["name_uk"],
+                    "year": y,
+                    "displacement": disp,
+                    "wash_deficit": wash,
+                    "healthcare_disruption": health,
+                    "vaccination_coverage": vax_cov,
+                    "R_eff": r_eff,
+                    "war_period": period,
+                    "reported_cases": reported,
+                    "log_cases": np.log1p(reported),
+                }
+            )
     return pd.DataFrame(rows)
 
 
@@ -106,23 +107,32 @@ def build_scenario_features_pooled(disease_key, scenario_key):
         scale = (1 + 0.3 * disp + 0.5 * wash) / (1 + 0.3 * disp_2026 + 0.5 * wash_2026)
         r_eff_approx = last_r_eff * scale
 
-        rows.append({
-            "disease": disease_key,
-            "disease_code": DISEASE_ENCODE[disease_key],
-            "year": y,
-            "displacement": disp,
-            "wash_deficit": wash,
-            "healthcare_disruption": health,
-            "vaccination_coverage": vax_cov,
-            "R_eff": r_eff_approx,
-            "war_period": 3,
-        })
+        rows.append(
+            {
+                "disease": disease_key,
+                "disease_code": DISEASE_ENCODE[disease_key],
+                "year": y,
+                "displacement": disp,
+                "wash_deficit": wash,
+                "healthcare_disruption": health,
+                "vaccination_coverage": vax_cov,
+                "R_eff": r_eff_approx,
+                "war_period": 3,
+            }
+        )
     return pd.DataFrame(rows)
 
 
-POOLED_FEATURES = ["disease_code", "displacement", "wash_deficit",
-                   "healthcare_disruption", "vaccination_coverage",
-                   "R_eff", "year", "war_period"]
+POOLED_FEATURES = [
+    "disease_code",
+    "displacement",
+    "wash_deficit",
+    "healthcare_disruption",
+    "vaccination_coverage",
+    "R_eff",
+    "year",
+    "war_period",
+]
 
 
 def train_pooled_model(train_df):
@@ -131,8 +141,12 @@ def train_pooled_model(train_df):
     y = train_df["log_cases"].values
 
     model = GradientBoostingRegressor(
-        n_estimators=200, max_depth=4, learning_rate=0.08,
-        min_samples_leaf=3, subsample=0.85, random_state=42,
+        n_estimators=200,
+        max_depth=4,
+        learning_rate=0.08,
+        min_samples_leaf=3,
+        subsample=0.85,
+        random_state=42,
     )
     model.fit(X, y)
 
@@ -141,8 +155,12 @@ def train_pooled_model(train_df):
     cv_preds = np.zeros(len(y))
     for train_idx, test_idx in loo.split(X):
         m = GradientBoostingRegressor(
-            n_estimators=200, max_depth=4, learning_rate=0.08,
-            min_samples_leaf=3, subsample=0.85, random_state=42,
+            n_estimators=200,
+            max_depth=4,
+            learning_rate=0.08,
+            min_samples_leaf=3,
+            subsample=0.85,
+            random_state=42,
         )
         m.fit(X[train_idx], y[train_idx])
         cv_preds[test_idx] = m.predict(X[test_idx])
@@ -204,14 +222,16 @@ def train_linear_model(train_df):
             preds = np.maximum(np.expm1(model.predict(X_sc_scaled)), 0)
 
             for j, yr in enumerate(FORECAST_YEARS):
-                all_preds.append({
-                    "disease": dk,
-                    "disease_uk": DISEASES[dk]["name_uk"],
-                    "scenario": sc["name_uk"],
-                    "scenario_key": sc_key,
-                    "year": yr,
-                    "ridge_predicted": preds[j],
-                })
+                all_preds.append(
+                    {
+                        "disease": dk,
+                        "disease_uk": DISEASES[dk]["name_uk"],
+                        "scenario": sc["name_uk"],
+                        "scenario_key": sc_key,
+                        "year": yr,
+                        "ridge_predicted": preds[j],
+                    }
+                )
 
     lin_preds = pd.DataFrame(all_preds)
     lin_preds.to_csv(DATA / "ridge_predictions.csv", index=False)

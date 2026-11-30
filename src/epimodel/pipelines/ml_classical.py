@@ -1,6 +1,5 @@
 """Orchestration: run the ml_classical stage end-to-end."""
 
-
 from epimodel.ml.classical import (
     build_training_data,
     generate_ml_summary,
@@ -54,8 +53,11 @@ def main():
     # --- 6. Summary ---
     print("\n[6/6] ML forecast summary...")
     summary = generate_ml_summary(ml_preds)
-    print(summary[["Disease_uk", "Scenario", "ML_total_2027_2035",
-                    "ML_peak_year", "Est_deaths_disrupted"]].to_string(index=False))
+    print(
+        summary[
+            ["Disease_uk", "Scenario", "ML_total_2027_2035", "ML_peak_year", "Est_deaths_disrupted"]
+        ].to_string(index=False)
+    )
 
     print("\n" + "=" * 60)
     print("DONE. ML analysis outputs:")

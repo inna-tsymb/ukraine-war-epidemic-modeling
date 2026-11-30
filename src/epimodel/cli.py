@@ -4,6 +4,7 @@ Commands run in dependency order for ``all``: seir -> ml-classical ->
 ml-advanced -> forecast. ``explore`` and ``pdf`` are independent data
 exploration scripts (``explore`` needs external CSVs in ``data/``).
 """
+
 import argparse
 import importlib
 import runpy
@@ -12,10 +13,26 @@ import sys
 # command -> (module, help, kind). "main" modules expose main(); "main"
 # modules run their analysis at import time and are executed via runpy.
 COMMANDS = {
-    "seir": ("epimodel.pipelines.seir", "Run SEIR simulations, scenarios, sensitivity, calibration", "main"),
-    "ml-classical": ("epimodel.pipelines.ml_classical", "Per-disease ML models trained on SEIR output", "main"),
-    "ml-advanced": ("epimodel.pipelines.ml_advanced", "Pooled GB / Ridge models, SHAP, partial dependence", "main"),
-    "forecast": ("epimodel.pipelines.forecast", "Scenario forecasts 2027-2035 and combined risk", "main"),
+    "seir": (
+        "epimodel.pipelines.seir",
+        "Run SEIR simulations, scenarios, sensitivity, calibration",
+        "main",
+    ),
+    "ml-classical": (
+        "epimodel.pipelines.ml_classical",
+        "Per-disease ML models trained on SEIR output",
+        "main",
+    ),
+    "ml-advanced": (
+        "epimodel.pipelines.ml_advanced",
+        "Pooled GB / Ridge models, SHAP, partial dependence",
+        "main",
+    ),
+    "forecast": (
+        "epimodel.pipelines.forecast",
+        "Scenario forecasts 2027-2035 and combined risk",
+        "main",
+    ),
     "explore": ("epimodel.data.exploration", "Exploratory analysis of COVID/SSA data", "main"),
     "pdf": ("epimodel.data.pdf_sources", "Tables and plots from PDF-sourced data", "main"),
 }
@@ -37,7 +54,7 @@ def main(argv=None):
         sub.add_parser(name, help=help_)
     sub.add_parser("all", help="Run the full pipeline: " + " -> ".join(PIPELINE))
     args = parser.parse_args(argv)
-    for name in (PIPELINE if args.command == "all" else [args.command]):
+    for name in PIPELINE if args.command == "all" else [args.command]:
         _run(name)
     return 0
 

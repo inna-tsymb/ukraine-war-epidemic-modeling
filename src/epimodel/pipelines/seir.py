@@ -1,6 +1,5 @@
 """Orchestration: run the seir stage end-to-end."""
 
-
 import numpy as np
 import pandas as pd
 
@@ -44,8 +43,7 @@ def main():
     print("\n[3/8] SEIR dynamics (full period)...")
     for dk in DISEASES:
         print(f"  Running {DISEASES[dk]['name']}...")
-        df = run_simulation(dk, years_full, POP_2024,
-                            initial_infected=10)
+        df = run_simulation(dk, years_full, POP_2024, initial_infected=10)
         plot_seir_dynamics(df, dk)
         # Save simulation data
         df.to_csv(DATA / f"seir_simulation_{dk}.csv", index=False)
@@ -69,44 +67,49 @@ def main():
 
     # Vaccination coverage
     for dk in ["measles", "pertussis", "diphtheria", "polio"]:
-        plot_sensitivity(dk, "vaccination_coverage",
-                         "Vaccination Coverage (%)",
-                         np.arange(20, 100, 5))
+        plot_sensitivity(
+            dk, "vaccination_coverage", "Vaccination Coverage (%)", np.arange(20, 100, 5)
+        )
 
     # Healthcare disruption
     for dk in DISEASES:
-        plot_sensitivity(dk, "healthcare_disruption",
-                         "Healthcare Disruption (fraction)",
-                         np.arange(0, 0.35, 0.025))
+        plot_sensitivity(
+            dk,
+            "healthcare_disruption",
+            "Healthcare Disruption (fraction)",
+            np.arange(0, 0.35, 0.025),
+        )
 
     # WASH deficit (hepatitis A + cholera)
     for dk in ["hepatitis_a", "cholera"]:
-        plot_sensitivity(dk, "wash_deficit",
-                         "WASH Deficit (fraction)",
-                         np.arange(0, 0.8, 0.05))
+        plot_sensitivity(dk, "wash_deficit", "WASH Deficit (fraction)", np.arange(0, 0.8, 0.05))
 
     # Displacement
     for dk in DISEASES:
-        plot_sensitivity(dk, "displacement_fraction",
-                         "Displacement Fraction",
-                         np.arange(0, 0.3, 0.02))
+        plot_sensitivity(
+            dk, "displacement_fraction", "Displacement Fraction", np.arange(0, 0.3, 0.02)
+        )
 
     # --- 7. Summary statistics ---
     print("\n[7/8] Summary statistics...")
     summary = []
     for dk in DISEASES:
         d = DISEASES[dk]
-        for period, yrs in [("P1: Pre-war", range(2014, 2020)),
-                            ("P2: COVID", range(2020, 2022)),
-                            ("P3: Invasion", [2022]),
-                            ("P4: War", range(2023, 2027))]:
+        for period, yrs in [
+            ("P1: Pre-war", range(2014, 2020)),
+            ("P2: COVID", range(2020, 2022)),
+            ("P3: Invasion", [2022]),
+            ("P4: War", range(2023, 2027)),
+        ]:
             r_effs = [compute_effective_params(dk, y)["R_eff"] for y in yrs]
-            summary.append({
-                "Disease": d["name"],
-                "Period": period,
-                "R_eff_mean": round(np.mean(r_effs), 2),
-                "R_eff_max": round(np.max(r_effs), 2),
-            })
+            summary.append(
+                {
+                    "Disease": d["name"],
+                    "Period": period,
+                    "R_eff_mean": round(np.mean(r_effs), 2),
+                    "R_eff_max": round(np.max(r_effs), 2),
+                }
+            )
     summary_df = pd.DataFrame(summary)
     summary_df.to_csv(DATA / "period_summary.csv", index=False)
     print(summary_df.to_string(index=False))

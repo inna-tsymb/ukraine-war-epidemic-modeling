@@ -3,6 +3,7 @@
 Resolved relative to the current working directory (the project root when you
 run ``epimodel ...``), or to ``$EPIMODEL_HOME`` if set.
 """
+
 import os
 from pathlib import Path
 

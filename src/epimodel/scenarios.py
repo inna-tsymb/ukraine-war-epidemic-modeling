@@ -1,12 +1,8 @@
 """Shared time ranges and forecast scenarios (2027-2035) used by SEIR forecasts and ML."""
 
-
-
 HIST_YEARS = list(range(2014, 2027))
 
-
 FORECAST_YEARS = list(range(2027, 2036))
-
 
 SCENARIOS = {
     "baseline": {

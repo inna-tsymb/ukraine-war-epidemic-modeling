@@ -1,16 +1,16 @@
 """Global matplotlib style and shared colour palettes."""
 
-
 import matplotlib.pyplot as plt
 
-plt.rcParams.update({
-    "figure.dpi": 150,
-    "font.size": 10,
-    "axes.titlesize": 12,
-    "axes.labelsize": 10,
-    "figure.facecolor": "white",
-})
-
+plt.rcParams.update(
+    {
+        "figure.dpi": 150,
+        "font.size": 10,
+        "axes.titlesize": 12,
+        "axes.labelsize": 10,
+        "figure.facecolor": "white",
+    }
+)
 
 PERIOD_COLORS = {
     "P1: Pre-war": "#2196F3",
@@ -18,7 +18,6 @@ PERIOD_COLORS = {
     "P3: Invasion": "#F44336",
     "P4: War": "#9C27B0",
 }
-
 
 DISEASE_COLORS = {
     "measles": "#E53935",
