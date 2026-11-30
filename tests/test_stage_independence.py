@@ -40,3 +40,11 @@ def test_seir_reference_total_matches_forecast_summary():
     for dk, d in DISEASES.items():
         ref = seir_baseline_reference(dk)
         assert ref["total"] == base.loc[d["name"], "Total_reported_2027_2035"]
+
+
+def test_seir_reference_line_and_total_agree():
+    """The plotted SEIR line must be the same forecast as the quoted total."""
+    for dk in DISEASES:
+        ref = seir_baseline_reference(dk)
+        window = ref["yearly"][ref["yearly"].index >= 2027]
+        assert abs(window.sum() - ref["total"]) <= 1  # total is truncated to int
