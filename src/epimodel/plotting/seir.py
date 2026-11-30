@@ -3,10 +3,9 @@
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
-import pandas as pd
 
 from epimodel.params import DISEASES, POP_2024
-from epimodel.paths import DATA, OUT
+from epimodel.paths import OUT
 from epimodel.plotting.style import DISEASE_COLORS
 from epimodel.seir import compute_effective_params, run_simulation, sensitivity_analysis
 
@@ -164,8 +163,11 @@ def plot_sensitivity(disease_key, param_name, param_label, values):
     return df
 
 
-def plot_R_eff_timeline():
-    """Two-panel: (a) Modified R₀ with war modifiers, (b) True R_eff from simulations."""
+def plot_R_eff_timeline(simulations):
+    """Two-panel: (a) Modified R₀ with war modifiers, (b) True R_eff from simulations.
+
+    ``simulations`` maps disease key -> run_simulation() DataFrame (full period).
+    """
     years = list(range(2014, 2027))
 
     fig, axes = plt.subplots(2, 1, figsize=(14, 9), sharex=True)
@@ -194,9 +196,8 @@ def plot_R_eff_timeline():
     # --- Panel B: True R_eff = R₀_mod × (S/N) from simulation end-of-year ---
     ax2 = axes[1]
     for dk, color in DISEASE_COLORS.items():
-        csv_path = DATA / f"seir_simulation_{dk}.csv"
-        if csv_path.exists():
-            sim = pd.read_csv(csv_path)
+        sim = simulations.get(dk)
+        if sim is not None:
             yearly_reff = []
             for y in years:
                 yr_data = sim[sim["year"] == y]

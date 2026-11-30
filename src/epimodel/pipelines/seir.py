@@ -35,19 +35,21 @@ def main():
     param_df = save_parameter_table()
     print(param_df.to_string(index=False))
 
-    # --- 2. R_eff timeline for all diseases ---
-    print("\n[2/8] R_eff timeline (all diseases)...")
-    plot_R_eff_timeline()
-
-    # --- 3. Full SEIR dynamics for each disease ---
-    print("\n[3/8] SEIR dynamics (full period)...")
+    # --- 2. Full SEIR dynamics for each disease ---
+    print("\n[2/8] SEIR dynamics (full period)...")
+    simulations = {}
     for dk in DISEASES:
         print(f"  Running {DISEASES[dk]['name']}...")
         df = run_simulation(dk, years_full, POP_2024, initial_infected=10)
+        simulations[dk] = df
         plot_seir_dynamics(df, dk)
         # Save simulation data
         df.to_csv(DATA / f"seir_simulation_{dk}.csv", index=False)
         print(f"  ✓ Saved {DATA / f'seir_simulation_{dk}.csv'}")
+
+    # --- 3. R_eff timeline for all diseases ---
+    print("\n[3/8] R_eff timeline (all diseases)...")
+    plot_R_eff_timeline(simulations)
 
     # --- 4. National vs frontline ---
     print("\n[4/8] National vs frontline comparison...")

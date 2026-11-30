@@ -6,10 +6,9 @@ import numpy as np
 import pandas as pd
 
 from epimodel.ml.features import FEATURE_COLS
-from epimodel.params import DISEASES, POP_2024, REPORTING_FRACTION
+from epimodel.params import DISEASES
 from epimodel.paths import DATA, OUT
 from epimodel.scenarios import SCENARIOS
-from epimodel.seir import run_simulation
 
 FEATURE_LABELS_UK = {
     "displacement": "Переміщення населення",
@@ -140,16 +139,11 @@ def plot_ml_vs_seir(ml_preds, train_df):
     print(f"  ✓ {OUT / 'ml_forecast_all.png'}")
 
 
-def plot_seir_vs_ml_comparison(ml_preds, train_df):
-    """Side-by-side SEIR vs ML for baseline scenario — key comparison figure."""
-    # Load SEIR forecast data
-    seir_summary_path = DATA / "forecast_summary.csv"
-    if not seir_summary_path.exists():
-        print("  ⚠ forecast_summary.csv not found — run `epimodel forecast` first")
-        return
+def plot_seir_vs_ml_comparison(ml_preds, train_df, seir_ref):
+    """Side-by-side SEIR vs ML for baseline scenario — key comparison figure.
 
-    seir_summary = pd.read_csv(seir_summary_path)
-
+    ``seir_ref`` maps disease key -> ml.classical.seir_baseline_reference() output.
+    """
     diseases = list(DISEASES.keys())
     fig, axes = plt.subplots(2, 3, figsize=(16, 10))
     axes = axes.flatten()
@@ -164,12 +158,7 @@ def plot_seir_vs_ml_comparison(ml_preds, train_df):
         ml_bl = ml_preds[(ml_preds["disease"] == dk) & (ml_preds["scenario_key"] == "baseline")]
         ml_total = ml_bl["ml_predicted_cases"].sum()
 
-        # SEIR baseline (from summary)
-        seir_row = seir_summary[
-            (seir_summary["Disease"] == disease["name"])
-            & (seir_summary["Scenario"] == "Базовий (війна продовжується)")
-        ]
-        seir_total = seir_row["Total_reported_2027_2035"].values[0] if len(seir_row) > 0 else 0
+        seir_total = seir_ref[dk]["total"]
 
         # Historical
         hist = train_df[train_df["disease"] == dk]
@@ -193,10 +182,7 @@ def plot_seir_vs_ml_comparison(ml_preds, train_df):
             label="ML (Gradient Boosting)" if i == 0 else None,
         )
 
-        # SEIR forecast (re-run baseline)
-        rf = REPORTING_FRACTION.get(dk, 0.1)
-        seir_df = run_simulation(dk, list(range(2014, 2036)), POP_2024, initial_infected=10)
-        seir_yearly = seir_df.groupby("year")["new_infections"].sum() * rf
+        seir_yearly = seir_ref[dk]["yearly"]
         fore_years = [y for y in seir_yearly.index if y >= 2027]
         ax.plot(
             fore_years,

@@ -4,6 +4,7 @@ from epimodel.ml.classical import (
     build_training_data,
     generate_ml_summary,
     ml_forecast_scenarios,
+    seir_baseline_reference,
     train_per_disease_models,
 )
 from epimodel.params import DISEASES
@@ -46,7 +47,8 @@ def main():
 
     # --- 5. SEIR vs ML comparison ---
     print("\n[5/6] SEIR vs ML comparison...")
-    comp_df = plot_seir_vs_ml_comparison(ml_preds, train_df)
+    seir_ref = {dk: seir_baseline_reference(dk) for dk in DISEASES}
+    comp_df = plot_seir_vs_ml_comparison(ml_preds, train_df, seir_ref)
     if comp_df is not None:
         print(comp_df.to_string(index=False))
 

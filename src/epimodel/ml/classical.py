@@ -23,11 +23,15 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import LeaveOneOut
 
 from epimodel.ml.features import FEATURE_BASE, FEATURE_COLS, historical_rows, scenario_rows
+from epimodel.ml.forecast import forecast_disease
 from epimodel.params import (
     DISEASES,
+    POP_2024,
+    REPORTING_FRACTION,
 )
 from epimodel.paths import DATA
 from epimodel.scenarios import FORECAST_YEARS, SCENARIOS
+from epimodel.seir import run_simulation
 
 warnings.filterwarnings("ignore")
 
@@ -167,3 +171,19 @@ def generate_ml_summary(ml_preds):
     summary = pd.DataFrame(rows)
     summary.to_csv(DATA / "ml_forecast_summary.csv", index=False)
     return summary
+
+
+def seir_baseline_reference(disease_key):
+    """SEIR numbers the ML forecast is compared against (computed, not read from disk).
+
+    Returns ``{"total": ..., "yearly": ...}``: total reported cases 2027-2035 under the
+    baseline scenario, and the yearly reported series from a plain 2014-2035 simulation.
+    """
+    forecast_df = forecast_disease(disease_key, "baseline")
+    in_window = forecast_df[forecast_df["year"].isin(FORECAST_YEARS)]
+    rf = REPORTING_FRACTION.get(disease_key, 0.1)
+    sim = run_simulation(disease_key, list(range(2014, 2036)), POP_2024, initial_infected=10)
+    return {
+        "total": int(in_window["reported_cases"].sum()),
+        "yearly": sim.groupby("year")["new_infections"].sum() * rf,
+    }
