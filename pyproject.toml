@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 shap = ["shap"]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff==0.17.6"]
 
 [project.scripts]
 epimodel = "epimodel.cli:main"
