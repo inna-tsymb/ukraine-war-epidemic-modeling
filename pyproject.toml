@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "epimodel"
 version = "0.1.0"
 description = "SEIR + ML modeling of war-related epidemic risk in Ukraine"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "pandas>=2.2,<3",
     "numpy>=1.26,<3",
@@ -35,3 +35,4 @@ select = ["F", "I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["golden: end-to-end regression against saved results (runs the whole pipeline, ~1 min)"]

@@ -48,6 +48,15 @@ tests/            # pytest suite (python -m pytest)
 
 ```bash
 pip install -e ".[dev]"
-pytest
+pytest -m "not golden"      # fast unit tests (~5 s)
+pytest                      # + golden regression: runs the whole pipeline (~1 min)
 ruff check src tests
+```
+
+`tests/golden/` holds reference results (tables plus a per-year digest of the daily
+simulations) that the full pipeline must reproduce to rtol 1e-6. They were verified identical to
+the output of the original pre-refactor scripts. After an *intentional* change to model output:
+
+```bash
+python tests/regenerate_golden.py   # then review `git diff tests/golden` before committing
 ```
