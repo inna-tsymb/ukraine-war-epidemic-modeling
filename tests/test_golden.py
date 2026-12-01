@@ -6,7 +6,17 @@ and review the diff in tests/golden/ before committing.
 
 import pandas as pd
 import pytest
-from golden_support import DIGEST, GOLDEN, TABLES, run_pipeline, simulation_digest
+from golden_support import (
+    DIGEST,
+    GOLDEN,
+    PLATFORM_DEPENDENT,
+    TABLES,
+    assert_same_structure,
+    current_platform,
+    golden_platform,
+    run_pipeline,
+    simulation_digest,
+)
 
 pytestmark = pytest.mark.golden
 
@@ -20,7 +30,10 @@ def data_dir(tmp_path_factory):
 def test_table_matches_golden(data_dir, name):
     actual = pd.read_csv(data_dir / f"{name}.csv")
     expected = pd.read_csv(GOLDEN / f"{name}.csv")
-    pd.testing.assert_frame_equal(actual, expected, rtol=1e-6, atol=1e-9)
+    if name in PLATFORM_DEPENDENT and current_platform() != golden_platform():
+        assert_same_structure(actual, expected)  # Gradient Boosting values differ across CPUs
+    else:
+        pd.testing.assert_frame_equal(actual, expected, rtol=1e-6, atol=1e-9)
 
 
 def test_simulations_match_golden_digest(data_dir):

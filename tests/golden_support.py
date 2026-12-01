@@ -1,6 +1,7 @@
 """Shared by test_golden.py and regenerate_golden.py."""
 
 import os
+import platform
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +26,39 @@ TABLES = [
     "combined_risk",
     "seir_vs_ml_comparison",
 ]
+# Tables produced by Gradient Boosting models (small training sets). Their exact values
+# depend on CPU architecture / BLAS (split ties), so they are compared strictly only on the
+# platform the references were generated on; elsewhere only their structure is checked.
+PLATFORM_DEPENDENT = [
+    "ml_model_metrics",
+    "ml_predictions",
+    "ml_feature_importance",
+    "ml_forecast_summary",
+    "seir_vs_ml_comparison",
+]
+PLATFORM_FILE = GOLDEN / "PLATFORM"
+
+
+def current_platform() -> str:
+    return f"{sys.platform}-{platform.machine()}"
+
+
+def golden_platform() -> str:
+    return PLATFORM_FILE.read_text().strip()
+
+
+def assert_same_structure(actual: pd.DataFrame, expected: pd.DataFrame) -> None:
+    """Same columns/rows/keys and finite numbers, but values may differ."""
+    assert list(actual.columns) == list(expected.columns)
+    assert len(actual) == len(expected)
+    for col in expected.columns:
+        if expected[col].dtype == object or str(expected[col].dtype).startswith("str"):
+            assert actual[col].tolist() == expected[col].tolist(), col
+        else:
+            assert actual[col].notna().all(), col
+            assert pd.api.types.is_numeric_dtype(actual[col]), col
+
+
 # Daily simulation outputs are large; compare a per-year digest instead.
 SIMULATION_GLOBS = ["seir_simulation_*.csv", "intervention_*.csv"]
 DIGEST = "simulation_digest.csv"
