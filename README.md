@@ -1,0 +1,62 @@
+# ukraine-war-epidemic-modeling
+
+SEIR + ML modeling of how war-related infrastructure destruction affects
+epidemic risk in Ukraine (measles, hepatitis A, pertussis, diphtheria, cholera, polio).
+
+## Setup
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .            # add ".[shap]" for SHAP plots
+```
+
+## Run
+
+Run from the project root; results go to `data/` (CSVs) and `outputs/` (plots).
+Set `EPIMODEL_HOME` to use a different root.
+
+| Command | What it does |
+|---|---|
+| `epimodel seir` | SEIR simulations, intervention scenarios, sensitivity, calibration |
+| `epimodel ml-classical` | Per-disease ML models trained on SEIR output |
+| `epimodel ml-advanced` | Pooled GB/Ridge models, SHAP, partial dependence |
+| `epimodel forecast` | Scenario forecasts 2027–2035, combined/pairwise risk |
+| `epimodel explore` | Exploratory analysis of COVID/SSA data (needs input CSVs in `data/`) |
+| `epimodel pdf` | Tables and plots from PDF-sourced figures |
+| `epimodel all` | `seir → ml-classical → ml-advanced → forecast` |
+
+## Layout
+
+Dependencies point one way: `params → seir → ml → plotting → pipelines → cli`.
+Compute modules never import matplotlib.
+
+```
+src/epimodel/
+  paths.py        # OUT / DATA locations
+  params.py       # disease, vaccination, displacement, WASH, observed-case tables (data only)
+  scenarios.py    # HIST_YEARS, FORECAST_YEARS and the single SCENARIOS definition
+  seir.py         # ODE, effective parameters, simulation, sensitivity, calibration
+  ml/             # features.py, classical.py, advanced.py, forecast.py (compute only)
+  plotting/       # style.py (rcParams, palettes) + plot functions per stage
+  pipelines/      # one main() per CLI command; wires compute + plotting
+  data/           # exploration.py, pdf_sources.py (standalone exploratory scripts)
+  cli.py          # `epimodel` entry point
+tests/            # pytest suite (python -m pytest)
+```
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest -m "not golden"      # fast unit tests (~5 s)
+pytest                      # + golden regression: runs the whole pipeline (~1 min)
+ruff check src tests
+```
+
+`tests/golden/` holds reference results (tables plus a per-year digest of the daily
+simulations) that the full pipeline must reproduce to rtol 1e-6. They were verified identical to
+the output of the original pre-refactor scripts. After an *intentional* change to model output:
+
+```bash
+python tests/regenerate_golden.py   # then review `git diff tests/golden` before committing
+```

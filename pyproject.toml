@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epimodel"
+version = "0.1.0"
+description = "SEIR + ML modeling of war-related epidemic risk in Ukraine"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "scipy>=1.11",
+    "matplotlib>=3.8,<4",
+    "seaborn>=0.13,<1",
+    "scikit-learn>=1.5,<2",
+]
+
+[project.optional-dependencies]
+shap = ["shap"]
+dev = ["pytest", "ruff==0.17.6"]
+
+[project.scripts]
+epimodel = "epimodel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["golden: end-to-end regression against saved results (runs the whole pipeline, ~1 min)"]
