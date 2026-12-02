@@ -1,0 +1,7 @@
+disease,trend_2026,confidence,key_driver
+Measles,INCREASE,High,"MCV1 coverage gaps (73% in 2022), immunity debt"
+Pertussis,INCREASE,High,"DTP3 drop to 65% (2022), waning immunity"
+Hepatitis A,INCREASE,Medium,"WASH infrastructure collapse, displacement"
+Tuberculosis,STABLE/INCREASE,Medium,"Disrupted DOTS, overcrowding, delayed diagnosis"
+HIV,STABLE,Medium,"Service disruptions, displacement of key populations"
+COVID-19,DECREASE,High,"High prior immunity, vaccination"

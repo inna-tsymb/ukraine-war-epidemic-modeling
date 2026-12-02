@@ -1,0 +1,17 @@
+source,indicator,value,unit
+WHO Briefing 2026,Total casualties,56550,persons
+WHO Briefing 2026,IDPs,3390000,persons
+WHO Briefing 2026,Attacks on health care,2908,verified events
+WHO Briefing 2026,Outbreak events (22 oblasts),139,outbreaks
+WHO Briefing 2026,Measles outbreaks,68,of 139 total
+WHO Briefing 2026,Problems obtaining medicines,89,%
+WHO Briefing 2026,Weakened immune system,57,%
+HeRAMS 2024→2025,Fully functioning HFs,-2.6,pp change (91.2→88.6%)
+HeRAMS 2024→2025,Destroyed/non-functioning HFs,2.5,pp change (4.9→7.4%)
+HeRAMS 2024→2025,Pokrovskyi non-functioning,38.8,pp increase
+HeRAMS WASH 2026,Donetska water availability,28,%
+HeRAMS WASH 2026,Khersonska water availability,55,%
+HeRAMS WASH 2026,Frontline WASH adequacy,32,% (down from 45% in 2024)
+ECDC 2026,Measles trend forecast,INCREASE,direction
+ECDC 2026,Pertussis trend forecast,INCREASE,direction
+ECDC 2026,Hepatitis A trend forecast,INCREASE,direction

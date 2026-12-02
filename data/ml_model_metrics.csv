@@ -1,0 +1,7 @@
+disease,disease_uk,n_samples,MAE_LOO,R2_LOO,mean_cases,MAPE_LOO
+measles,Кір,13,59.9,0.719,122.7,48.8
+hepatitis_a,Гепатит А,13,0.6,0.623,5.4,11.1
+pertussis,Кашлюк,13,0.2,0.866,1.6,14.4
+diphtheria,Дифтерія,13,0.4,0.728,2.0,21.3
+cholera,Холера,13,0.8,-0.159,0.7,75.4
+polio,Поліомієліт,13,0.0,-0.135,0.0,1.7

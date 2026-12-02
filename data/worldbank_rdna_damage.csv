@@ -1,0 +1,5 @@
+Report,Coverage_period,Total_damage_USD_bn,Health_damage_USD_mn,Water_sanitation_damage_USD_mn,Education_damage_USD_mn,Recovery_needs_USD_bn,Source
+RDNA1,Feb-Jun 2022,97.0,707.0,430.0,3100.0,349,WB Aug 2022
+RDNA2,Feb 2022 - Feb 2023,135.0,1200.0,690.0,4600.0,411,WB Mar 2023
+RDNA3,Feb 2022 - Dec 2023,152.0,1500.0,1100.0,5600.0,486,WB Feb 2024
+RDNA4,Feb 2022 - Dec 2024,176.0,,,,524,WB 2025 (launch version)

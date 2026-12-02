@@ -1,0 +1,25 @@
+Disease,Period,R_eff_mean,R_eff_max
+Measles,P1: Pre-war,15.63,15.67
+Measles,P2: COVID,15.77,15.77
+Measles,P3: Invasion,17.78,17.78
+Measles,P4: War,16.98,17.17
+Hepatitis A,P1: Pre-war,1.28,1.28
+Hepatitis A,P2: COVID,1.31,1.31
+Hepatitis A,P3: Invasion,1.56,1.56
+Hepatitis A,P4: War,1.45,1.55
+Pertussis,P1: Pre-war,1.82,1.83
+Pertussis,P2: COVID,1.84,1.84
+Pertussis,P3: Invasion,2.07,2.07
+Pertussis,P4: War,1.98,2.0
+Diphtheria,P1: Pre-war,1.56,1.57
+Diphtheria,P2: COVID,1.58,1.58
+Diphtheria,P3: Invasion,1.78,1.78
+Diphtheria,P4: War,1.7,1.72
+Cholera,P1: Pre-war,0.48,0.48
+Cholera,P2: COVID,0.49,0.49
+Cholera,P3: Invasion,0.59,0.59
+Cholera,P4: War,0.55,0.58
+Poliomyelitis,P1: Pre-war,6.28,6.3
+Poliomyelitis,P2: COVID,6.37,6.37
+Poliomyelitis,P3: Invasion,7.27,7.27
+Poliomyelitis,P4: War,6.91,7.06
