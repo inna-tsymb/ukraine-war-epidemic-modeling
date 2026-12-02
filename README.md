@@ -23,6 +23,7 @@ Set `EPIMODEL_HOME` to use a different root.
 | `epimodel forecast` | Scenario forecasts 2027–2035, combined/pairwise risk |
 | `epimodel explore` | Exploratory analysis of COVID/SSA data (needs input CSVs in `data/`) |
 | `epimodel pdf` | Tables and plots from PDF-sourced figures |
+| `epimodel --lang en <command>` | Same, but figures are saved in English as `<name>_en.png` (300 dpi, colour-blind-safe palette); the Ukrainian `<name>.png` files are untouched |
 | `epimodel all` | `seir → ml-classical → ml-advanced → forecast` |
 
 ## Layout
