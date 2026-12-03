@@ -29,9 +29,13 @@ TABLES = [
     "waning_sensitivity_history",
     "waning_sensitivity_ml",
 ]
-# Tables produced by Gradient Boosting models (small training sets). Their exact values
-# depend on CPU architecture / BLAS (split ties), so they are compared strictly only on the
-# platform the references were generated on; elsewhere only their structure is checked.
+# Tables produced by Gradient Boosting models (small training sets). Tree splits on 13-78 rows
+# hit near-ties, so exact values depend on CPU architecture even with pinned libraries and one
+# thread. They are compared strictly (rtol 1e-6) only on the platform the references were
+# generated on (the canonical CI platform, linux-x86_64); elsewhere the structure must match
+# and the R2 scores must agree within R2_ATOL_OFF_PLATFORM.
+R2_ATOL_OFF_PLATFORM = 0.1
+R2_COLUMNS = ["R2_LOO"]
 PLATFORM_DEPENDENT = [
     "ml_model_metrics",
     "ml_predictions",

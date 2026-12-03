@@ -62,3 +62,17 @@ the output of the original pre-refactor scripts. After an *intentional* change t
 ```bash
 python tests/regenerate_golden.py   # then review `git diff tests/golden` before committing
 ```
+
+## Reproducibility
+
+- All dependencies are pinned in `constraints.txt` (`pip install -c constraints.txt ".[dev,shap]"`);
+  BLAS/OpenMP are forced to one thread (`epimodel/__init__.py`) and every model uses `random_state=42`
+  (Monte Carlo: `default_rng(42)`).
+- SEIR, Ridge and the training tables are identical across platforms (to 1e-6). Gradient Boosting
+  results are not bit-identical across CPU architectures (near-tied splits on 13-78 rows), so the
+  **canonical run is the GitHub Actions job on `ubuntu-latest`, Python 3.12**. It uploads
+  `canonical-results` (metrics, forecast summaries, English figures) and `golden-candidate` artifacts.
+- Golden tests compare at rtol 1e-6 on the golden platform (`tests/golden/PLATFORM`); elsewhere
+  Gradient Boosting tables need matching structure and R² within 0.1.
+- To adopt a new canonical reference: download `golden-candidate` from the CI run, copy it into
+  `tests/golden/`, and commit.
