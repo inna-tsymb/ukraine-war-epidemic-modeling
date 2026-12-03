@@ -210,13 +210,16 @@ WASH_DEFICIT_FRONTLINE = {
 }
 
 
-# --- Infrastructure damage (World Bank RDNA, $ billions) ---
+# --- Infrastructure damage (World Bank RDNA, cumulative $ billions) ---
+# Each report is assigned to the year in which its coverage period ends:
+# RDNA1 (Feb-Jun 2022) -> 2022, RDNA3 (to Dec 2023) -> 2023, RDNA4 (to Dec 2024) -> 2024.
 INFRA_DAMAGE_BN = {
     2022: 97,
-    2023: 135,
-    2024: 152,
-    2025: 176,
+    2023: 152,
+    2024: 176,
 }
+# RDNA2 covers Feb 2022 - Feb 2023, which ends mid-year, so it is kept as a separate series.
+INFRA_DAMAGE_RDNA2_FEB2023_BN = 135
 
 
 # --- WHO SSA attacks on healthcare ---
