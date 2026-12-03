@@ -82,6 +82,11 @@ DISEASES = {
     },
 }
 
+# Sensitivity analysis: shorter, literature-based durations of immunity (years) that replace the
+# main-analysis "waning_years" above. With these values pertussis and diphtheria epidemics
+# become explosive (see ml/waning.py), so they are reported as a sensitivity analysis only.
+WANING_SENSITIVITY_YEARS = {"pertussis": 8, "diphtheria": 10, "cholera": 3}
+
 VACCINATION = {
     "MCV1": {
         2014: 57,

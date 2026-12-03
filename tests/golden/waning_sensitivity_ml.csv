@@ -1,0 +1,7 @@
+disease,R2_LOO_main,R2_LOO_sensitivity,MAE_LOO_main,MAE_LOO_sensitivity
+measles,0.703,0.703,60.8,60.8
+hepatitis_a,0.618,0.618,0.6,0.6
+pertussis,0.892,-0.278,0.2,89610.7
+diphtheria,0.741,-0.157,0.4,41951.3
+cholera,-0.153,-0.153,0.7,0.7
+polio,-0.134,-0.134,0.0,0.0

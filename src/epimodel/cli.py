@@ -33,10 +33,15 @@ COMMANDS = {
         "Scenario forecasts 2027-2035 and combined risk",
         "main",
     ),
+    "waning-sensitivity": (
+        "epimodel.pipelines.waning_sensitivity",
+        "Sensitivity of SEIRS and ML results to the waning-immunity assumption",
+        "main",
+    ),
     "explore": ("epimodel.data.exploration", "Exploratory analysis of COVID/SSA data", "main"),
     "pdf": ("epimodel.data.pdf_sources", "Tables and plots from PDF-sourced data", "main"),
 }
-PIPELINE = ["seir", "ml-classical", "ml-advanced", "forecast"]
+PIPELINE = ["seir", "ml-classical", "ml-advanced", "forecast", "waning-sensitivity"]
 
 
 def _run(name):

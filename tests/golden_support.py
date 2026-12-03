@@ -25,6 +25,9 @@ TABLES = [
     "forecast_summary",
     "combined_risk",
     "seir_vs_ml_comparison",
+    "waning_sensitivity_forecast",
+    "waning_sensitivity_history",
+    "waning_sensitivity_ml",
 ]
 # Tables produced by Gradient Boosting models (small training sets). Their exact values
 # depend on CPU architecture / BLAS (split ties), so they are compared strictly only on the
@@ -35,6 +38,7 @@ PLATFORM_DEPENDENT = [
     "ml_feature_importance",
     "ml_forecast_summary",
     "seir_vs_ml_comparison",
+    "waning_sensitivity_ml",
 ]
 PLATFORM_FILE = GOLDEN / "PLATFORM"
 

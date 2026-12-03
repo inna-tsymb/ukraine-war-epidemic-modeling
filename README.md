@@ -24,7 +24,8 @@ Set `EPIMODEL_HOME` to use a different root.
 | `epimodel explore` | Exploratory analysis of COVID/SSA data (needs input CSVs in `data/`) |
 | `epimodel pdf` | Tables and plots from PDF-sourced figures |
 | `epimodel --lang en <command>` | Same, but figures are saved in English as `<name>_en.png` (300 dpi, colour-blind-safe palette); the Ukrainian `<name>.png` files are untouched |
-| `epimodel all` | `seir → ml-classical → ml-advanced → forecast` |
+| `epimodel waning-sensitivity` | Re-runs forecasts, history and ML with shorter immunity (pertussis 8, diphtheria 10, cholera 3 years) and compares with the main analysis (25 / 25 / 5) |
+| `epimodel all` | `seir → ml-classical → ml-advanced → forecast → waning-sensitivity` |
 
 ## Layout
 
