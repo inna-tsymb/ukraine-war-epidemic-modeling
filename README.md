@@ -74,7 +74,7 @@ python tests/regenerate_golden.py   # then review `git diff tests/golden` before
   `canonical-results` (metrics, forecast summaries, English figures) and `golden-candidate` artifacts.
 - Golden tests compare deterministic tables at rtol 1e-6. Gradient Boosting tables only need matching
   structure and R² within 0.1, because their exact values vary with the CPU, even between CI runners.
-  The manuscript's Gradient Boosting numbers come from one recorded run: GitHub Actions run 47068059189
+  The manuscript's Gradient Boosting numbers come from one recorded run: GitHub Actions run 47070591088
   (ubuntu-latest, Python 3.12), whose artifacts are the current golden references.
 - To adopt a new canonical reference: download `golden-candidate` from the CI run, copy it into
   `tests/golden/`, and commit.

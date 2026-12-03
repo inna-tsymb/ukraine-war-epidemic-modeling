@@ -20,20 +20,20 @@ pertussis,Кашлюк,vaccination_coverage,Охоплення вакцинац�
 pertussis,Кашлюк,R_eff,Ефективне R₀,0.040731952699432486
 pertussis,Кашлюк,year,Рік (тренд),0.1889046027558384
 pertussis,Кашлюк,war_period,Період війни,0.06248859865613308
-diphtheria,Дифтерія,displacement,Переміщення населення,0.5923074267931274
-diphtheria,Дифтерія,wash_deficit,Дефіцит WASH,0.0017562946933292582
-diphtheria,Дифтерія,healthcare_disruption,Руйнування охорони здоров'я,0.05165567468890626
-diphtheria,Дифтерія,vaccination_coverage,Охоплення вакцинацією,0.013180316162174676
-diphtheria,Дифтерія,R_eff,Ефективне R₀,0.1689244507148014
-diphtheria,Дифтерія,year,Рік (тренд),0.16307354198618357
-diphtheria,Дифтерія,war_period,Період війни,0.00910229496147748
-cholera,Холера,displacement,Переміщення населення,0.23964690687420145
-cholera,Холера,wash_deficit,Дефіцит WASH,0.008317229336135035
-cholera,Холера,healthcare_disruption,Руйнування охорони здоров'я,0.023943842787452083
+diphtheria,Дифтерія,displacement,Переміщення населення,0.5928678696930457
+diphtheria,Дифтерія,wash_deficit,Дефіцит WASH,0.007375409716731596
+diphtheria,Дифтерія,healthcare_disruption,Руйнування охорони здоров'я,0.05469551274756548
+diphtheria,Дифтерія,vaccination_coverage,Охоплення вакцинацією,0.015727441508156036
+diphtheria,Дифтерія,R_eff,Ефективне R₀,0.15089644707805258
+diphtheria,Дифтерія,year,Рік (тренд),0.16612939083311312
+diphtheria,Дифтерія,war_period,Період війни,0.01230792842333548
+cholera,Холера,displacement,Переміщення населення,0.23456272745377907
+cholera,Холера,wash_deficit,Дефіцит WASH,0.006472870705673264
+cholera,Холера,healthcare_disruption,Руйнування охорони здоров'я,0.023592877792213245
 cholera,Холера,vaccination_coverage,Охоплення вакцинацією,0.0
-cholera,Холера,R_eff,Ефективне R₀,0.0741017550220877
-cholera,Холера,year,Рік (тренд),0.6437675448273621
-cholera,Холера,war_period,Період війни,0.010222721152761686
+cholera,Холера,R_eff,Ефективне R₀,0.08424197225061485
+cholera,Холера,year,Рік (тренд),0.6434321734028375
+cholera,Холера,war_period,Період війни,0.007697378394881959
 polio,Поліомієліт,displacement,Переміщення населення,0.49003337874835257
 polio,Поліомієліт,wash_deficit,Дефіцит WASH,0.015180493201691484
 polio,Поліомієліт,healthcare_disruption,Руйнування охорони здоров'я,0.03146273573134816

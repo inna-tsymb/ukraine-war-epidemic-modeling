@@ -1,30 +1,30 @@
 file,year,scenario,new_infections,R_eff_last,intervention
 seir_simulation_cholera.csv,2014,national,25.514749791263156,0.4605071052720884,
 seir_simulation_cholera.csv,2015,national,0.8977498288702277,0.4634013590622188,
-seir_simulation_cholera.csv,2016,national,0.9106247667541931,0.4663650388288602,
-seir_simulation_cholera.csv,2017,national,0.9198359472397982,0.4683904156072528,
-seir_simulation_cholera.csv,2018,national,0.9285065943796682,0.470346638531344,
-seir_simulation_cholera.csv,2019,national,0.9341990325150522,0.4715502759130734,
-seir_simulation_cholera.csv,2020,national,0.9835869650761929,0.4845934003157593,
-seir_simulation_cholera.csv,2021,national,0.9886561152284049,0.4856689711747846,
-seir_simulation_cholera.csv,2022,national,1.4360246924806879,0.5808703143489694,
-seir_simulation_cholera.csv,2023,national,1.4221022134031467,0.5781395879339755,
-seir_simulation_cholera.csv,2024,national,1.1116839044817375,0.5154896668461194,
-seir_simulation_cholera.csv,2025,national,1.1731349024081592,0.5294456627034051,
-seir_simulation_cholera.csv,2026,national,1.2590698339156203,0.5474179393833253,
+seir_simulation_cholera.csv,2016,national,0.9106247667541931,0.4663650388288601,
+seir_simulation_cholera.csv,2017,national,0.9198359472341158,0.4683904156072825,
+seir_simulation_cholera.csv,2018,national,0.9285065936291514,0.4703466385314552,
+seir_simulation_cholera.csv,2019,national,0.9341990325156446,0.4715502759131612,
+seir_simulation_cholera.csv,2020,national,0.9835869650771139,0.4845934003158325,
+seir_simulation_cholera.csv,2021,national,0.9886561152293168,0.485668971174844,
+seir_simulation_cholera.csv,2022,national,1.436024692481029,0.5808703143490279,
+seir_simulation_cholera.csv,2023,national,1.4221022134035453,0.5781395879340223,
+seir_simulation_cholera.csv,2024,national,1.1116839044818274,0.515489666846154,
+seir_simulation_cholera.csv,2025,national,1.1731349024082331,0.529445662703433,
+seir_simulation_cholera.csv,2026,national,1.259069833914021,0.5474179393833501,
 seir_simulation_diphtheria.csv,2014,national,2.619699241133346,0.1446381484171624,
-seir_simulation_diphtheria.csv,2015,national,0.348763222676813,0.207357128020505,
-seir_simulation_diphtheria.csv,2016,national,0.5402666073694163,0.267833765678018,
-seir_simulation_diphtheria.csv,2017,national,0.7393047080468436,0.3218657798806217,
-seir_simulation_diphtheria.csv,2018,national,0.9513621446612791,0.3716405799955574,
-seir_simulation_diphtheria.csv,2019,national,1.1774585253326102,0.4174202284930128,
-seir_simulation_diphtheria.csv,2020,national,1.4574885288455781,0.4667239489871496,
-seir_simulation_diphtheria.csv,2021,national,1.7438171275406436,0.5089211846884429,
-seir_simulation_diphtheria.csv,2022,national,2.704856450764547,0.6211341508618103,
-seir_simulation_diphtheria.csv,2023,national,2.940312876494377,0.6376329323711484,
-seir_simulation_diphtheria.csv,2024,national,3.2582510212273186,0.6592544458701123,
-seir_simulation_diphtheria.csv,2025,national,4.150192558541697,0.7137234221531643,
-seir_simulation_diphtheria.csv,2026,national,5.045800931319786,0.754060272264075,
+seir_simulation_diphtheria.csv,2015,national,0.34876322268882964,0.207357128019324,
+seir_simulation_diphtheria.csv,2016,national,0.5402666073656731,0.2678337656768865,
+seir_simulation_diphtheria.csv,2017,national,0.7393047080425689,0.3218657798795423,
+seir_simulation_diphtheria.csv,2018,national,0.9513621446565744,0.3716405799945265,
+seir_simulation_diphtheria.csv,2019,national,1.1774585253273997,0.4174202284920291,
+seir_simulation_diphtheria.csv,2020,national,1.4574885288396495,0.4667239489862002,
+seir_simulation_diphtheria.csv,2021,national,1.7438171274480743,0.5089211846872966,
+seir_simulation_diphtheria.csv,2022,national,2.70485645103012,0.6211341508605762,
+seir_simulation_diphtheria.csv,2023,national,2.9403128792561124,0.6376329323689143,
+seir_simulation_diphtheria.csv,2024,national,3.2582510026880738,0.6592544458682312,
+seir_simulation_diphtheria.csv,2025,national,4.1501925547928,0.7137234221490618,
+seir_simulation_diphtheria.csv,2026,national,5.045800935446743,0.7540602722601327,
 seir_simulation_hepatitis_a.csv,2014,national,69.48093390222589,0.6446715441696864,
 seir_simulation_hepatitis_a.csv,2015,national,37.058819031792225,0.6482311115525272,
 seir_simulation_hepatitis_a.csv,2016,national,36.97772739128945,0.652810026875454,
@@ -77,36 +77,36 @@ seir_simulation_polio.csv,2023,national,3.0827114009333623,0.5451451323433785,
 seir_simulation_polio.csv,2024,national,2.8257649109515124,0.521456908931646,
 seir_simulation_polio.csv,2025,national,4.045466614108742,0.5402012113841942,
 seir_simulation_polio.csv,2026,national,4.1893706811747835,0.5494363261080155,
-intervention_cholera.csv,2022,national,31.12038151069129,0.5108611143119383,Enhanced response
+intervention_cholera.csv,2022,national,31.120381510691292,0.5108611143119383,Enhanced response
 intervention_cholera.csv,2022,national,55.02271779258597,0.6512858513306389,No intervention
 intervention_cholera.csv,2022,national,38.02933241087017,0.5616102002312812,Status quo
-intervention_cholera.csv,2023,national,1.0671625686251065,0.5079902381070042,Enhanced response
+intervention_cholera.csv,2023,national,1.067162568625102,0.5079902381070494,Enhanced response
 intervention_cholera.csv,2023,national,1.9819750804935743,0.6624614873708228,No intervention
-intervention_cholera.csv,2023,national,1.3185161170468762,0.5625817237808307,Status quo
-intervention_cholera.csv,2024,national,0.9529804025822186,0.4780968994964483,Enhanced response
+intervention_cholera.csv,2023,national,1.318516117046878,0.5625817237808307,Status quo
+intervention_cholera.csv,2024,national,0.9529804025823776,0.4780968994964835,Enhanced response
 intervention_cholera.csv,2024,national,1.2377137576629647,0.5459212278064628,No intervention
-intervention_cholera.csv,2024,national,1.0534745583481435,0.5042282172846773,Status quo
-intervention_cholera.csv,2025,national,0.9856507725184083,0.4863597968838317,Enhanced response
-intervention_cholera.csv,2025,national,1.369675661043336,0.5714067262732978,No intervention
-intervention_cholera.csv,2025,national,1.1215742471565708,0.5200538436044676,Status quo
-intervention_cholera.csv,2026,national,1.0263418168577936,0.4963314336854945,Enhanced response
-intervention_cholera.csv,2026,national,1.5980205125729208,0.6092620518668971,No intervention
-intervention_cholera.csv,2026,national,1.2122159233479317,0.5395315168330711,Status quo
+intervention_cholera.csv,2024,national,1.0534745583481435,0.5042282172846771,Status quo
+intervention_cholera.csv,2025,national,0.9856507725184757,0.4863597968838591,Enhanced response
+intervention_cholera.csv,2025,national,1.369675661043372,0.5714067262733022,No intervention
+intervention_cholera.csv,2025,national,1.1215742471579766,0.5200538436044676,Status quo
+intervention_cholera.csv,2026,national,1.0263418168617402,0.4963314336855268,Enhanced response
+intervention_cholera.csv,2026,national,1.5980205125724436,0.6092620518669205,No intervention
+intervention_cholera.csv,2026,national,1.2122159233479899,0.5395315168330701,Status quo
 intervention_diphtheria.csv,2022,national,2.680867992989974,0.1526619563495443,Enhanced response
 intervention_diphtheria.csv,2022,national,3.027535623136021,0.1675086258792039,No intervention
-intervention_diphtheria.csv,2022,national,2.816692817273081,0.1588632578836532,Status quo
+intervention_diphtheria.csv,2022,national,2.816692817273081,0.1588632578836533,Status quo
 intervention_diphtheria.csv,2023,national,0.335004497547451,0.2065558342674764,Enhanced response
 intervention_diphtheria.csv,2023,national,0.37809214617413045,0.2261888479413507,No intervention
-intervention_diphtheria.csv,2023,national,0.35113756392041934,0.2143356969275631,Status quo
-intervention_diphtheria.csv,2024,national,0.4966754552369263,0.2571968932622995,Enhanced response
+intervention_diphtheria.csv,2023,national,0.35113755981001343,0.2143356977305733,Status quo
+intervention_diphtheria.csv,2024,national,0.4966754552369263,0.2571968932622994,Enhanced response
 intervention_diphtheria.csv,2024,national,0.5573331496106813,0.27917416787035,No intervention
-intervention_diphtheria.csv,2024,national,0.5195989194976293,0.2659817627674254,Status quo
-intervention_diphtheria.csv,2025,national,0.6947387055156027,0.3136326731351102,Enhanced response
-intervention_diphtheria.csv,2025,national,0.8197787539612742,0.3509429189571096,No intervention
-intervention_diphtheria.csv,2025,national,0.7434224445471955,0.3290002202929384,Status quo
-intervention_diphtheria.csv,2026,national,0.9081757987115897,0.3654464251798386,Enhanced response
-intervention_diphtheria.csv,2026,national,1.0916907407390377,0.4110323501902402,No intervention
-intervention_diphtheria.csv,2026,national,0.9808413693876825,0.384552130492955,Status quo
+intervention_diphtheria.csv,2024,national,0.519598921993696,0.2659817635134773,Status quo
+intervention_diphtheria.csv,2025,national,0.6947387055155958,0.3136326731351097,Enhanced response
+intervention_diphtheria.csv,2025,national,0.8197787539612741,0.3509429189571093,No intervention
+intervention_diphtheria.csv,2025,national,0.7434224474476048,0.3290002210227725,Status quo
+intervention_diphtheria.csv,2026,national,0.9081757987115865,0.3654464251798386,Enhanced response
+intervention_diphtheria.csv,2026,national,1.0916907407555883,0.4110323501901984,No intervention
+intervention_diphtheria.csv,2026,national,0.9808413726681467,0.3845521311939258,Status quo
 intervention_hepatitis_a.csv,2022,national,92.25841257830949,0.715162159857884,Enhanced response
 intervention_hepatitis_a.csv,2022,national,216.7328391437761,0.9117391586062517,No intervention
 intervention_hepatitis_a.csv,2022,national,123.99795127858944,0.7862053298017067,Status quo
