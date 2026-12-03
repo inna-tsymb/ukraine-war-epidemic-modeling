@@ -70,9 +70,11 @@ python tests/regenerate_golden.py   # then review `git diff tests/golden` before
   (Monte Carlo: `default_rng(42)`).
 - SEIR, Ridge and the training tables are identical across platforms (to 1e-6). Gradient Boosting
   results are not bit-identical across CPU architectures (near-tied splits on 13-78 rows), so the
-  **canonical run is the GitHub Actions job on `ubuntu-latest`, Python 3.12**. It uploads
+  **canonical run is the GitHub Actions job on `ubuntu-latest`, Python 3.12** (CPU model is logged). It uploads
   `canonical-results` (metrics, forecast summaries, English figures) and `golden-candidate` artifacts.
-- Golden tests compare at rtol 1e-6 on the golden platform (`tests/golden/PLATFORM`); elsewhere
-  Gradient Boosting tables need matching structure and R² within 0.1.
+- Golden tests compare deterministic tables at rtol 1e-6. Gradient Boosting tables only need matching
+  structure and R² within 0.1, because their exact values vary with the CPU, even between CI runners.
+  The manuscript's Gradient Boosting numbers come from one recorded run: GitHub Actions run 47068059189
+  (ubuntu-latest, Python 3.12), whose artifacts are the current golden references.
 - To adopt a new canonical reference: download `golden-candidate` from the CI run, copy it into
   `tests/golden/`, and commit.
