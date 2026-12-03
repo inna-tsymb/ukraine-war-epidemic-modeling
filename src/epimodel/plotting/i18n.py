@@ -23,8 +23,8 @@ CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 # Terms fixed by the authors (change here to rename them everywhere).
 VACCINATION = "Vaccination coverage"
 DISPLACEMENT = "Displacement"
-HEALTHCARE = "Healthcare capacity"
-WASH = "WASH (water, sanitation, hygiene)"
+HEALTHCARE = "Healthcare disruption"
+WASH = "WASH deficit"
 
 # Ukrainian phrase -> English. Applied longest-first, so composite phrases win over parts.
 TRANSLATIONS = {
@@ -44,10 +44,10 @@ TRANSLATIONS = {
     "Переміщення\nнаселення": DISPLACEMENT,
     "Переміщення населення (частка)": f"{DISPLACEMENT} (fraction)",
     "Переміщення населення": DISPLACEMENT,
-    "Руйнування\nохорони здоров'я": "Healthcare\ncapacity",
+    "Руйнування\nохорони здоров'я": "Healthcare\ndisruption",
     "Руйнування охорони здоров'я": HEALTHCARE,
     "Руйнування ОЗ": HEALTHCARE,
-    "Дефіцит\nWASH": "WASH (water,\nsanitation,\nhygiene)",
+    "Дефіцит\nWASH": "WASH\ndeficit",
     "Дефіцит WASH (частка)": f"{WASH}, fraction",
     "Дефіцит WASH": WASH,
     "Ефективне\nR₀": "R_eff",
@@ -111,7 +111,7 @@ TRANSLATIONS = {
         "for incidence forecasts (Gradient Boosting)"
     ),
     "2D Partial Dependence:\nвзаємодія переміщення × WASH дефіцит": (
-        "2D Partial Dependence:\ninteraction of displacement × WASH"
+        "2D Partial Dependence:\ninteraction of displacement × WASH deficit"
     ),
     "A) Важливість факторів (Gradient Boosting)": "A) Factor importance (Gradient Boosting)",
     "B) Tornado: чутливість до ±1 SD": "B) Tornado: sensitivity to ±1 SD",

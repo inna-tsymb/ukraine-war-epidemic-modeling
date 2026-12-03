@@ -28,8 +28,8 @@ def test_every_ukrainian_figure_string_has_an_english_translation(text):
 def test_authors_terms_are_used():
     assert i18n.translate("Охоплення вакцинацією") == "Vaccination coverage"
     assert i18n.translate("Переміщення населення") == "Displacement"
-    assert i18n.translate("Руйнування охорони здоров'я") == "Healthcare capacity"
-    assert i18n.translate("Дефіцит WASH") == "WASH (water, sanitation, hygiene)"
+    assert i18n.translate("Руйнування охорони здоров'я") == "Healthcare disruption"
+    assert i18n.translate("Дефіцит WASH") == "WASH deficit"
 
 
 def test_duplicate_disease_name_is_collapsed():
