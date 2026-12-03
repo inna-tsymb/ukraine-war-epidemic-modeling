@@ -40,6 +40,41 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       # Non-editable install: catches missing packages/files and undeclared dependencies.
-      - run: pip install ".[dev]"
+      # constraints.txt pins every dependency, so results depend only on the platform.
+      - run: pip install -c constraints.txt ".[dev,shap]"
+      - run: lscpu | grep -E 'Model name|Flags' | cut -c1-120
+      # The ubuntu-latest / Python 3.12 run is the CANONICAL one: the numbers quoted in the
+      # manuscript come from the artifacts of this job (see README, "Reproducibility").
+      - name: Canonical run (English figures)
+        if: matrix.python-version == '3.12'
+        run: epimodel --lang en all
+      - name: Golden candidate from this run
+        if: matrix.python-version == '3.12'
+        run: python tests/regenerate_golden.py
+      - name: Upload canonical results
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-results
+          path: |
+            data/ml_model_metrics.csv
+            data/forecast_summary.csv
+            data/ml_forecast_summary.csv
+            data/seir_vs_ml_comparison.csv
+            data/ml_pooled_metrics.csv
+            data/tornado_sensitivity.csv
+            data/shap_values.csv
+            data/ml_feature_importance.csv
+            data/waning_sensitivity_*.csv
+            outputs/*_en.png
+      - name: Upload golden candidate
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-candidate
+          path: tests/golden/
       # Full suite, including the golden regression that runs the whole pipeline (~1 min).
-      - run: pytest -q
+      # Runs last so a test failure never prevents the artifacts from being uploaded.
+      - if: always()
+        run: pytest -q
+

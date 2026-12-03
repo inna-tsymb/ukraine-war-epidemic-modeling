@@ -25,16 +25,23 @@ TABLES = [
     "forecast_summary",
     "combined_risk",
     "seir_vs_ml_comparison",
+    "waning_sensitivity_forecast",
+    "waning_sensitivity_history",
+    "waning_sensitivity_ml",
 ]
-# Tables produced by Gradient Boosting models (small training sets). Their exact values
-# depend on CPU architecture / BLAS (split ties), so they are compared strictly only on the
-# platform the references were generated on; elsewhere only their structure is checked.
+# Tables produced by Gradient Boosting models (small training sets). Tree splits on 13-78 rows
+# hit near-ties, so exact values depend on the CPU (they differ between architectures and even
+# between GitHub runner machines, despite pinned libraries and one thread). They are therefore
+# checked for structure and for R2 within GB_R2_ATOL, not for exact values.
+GB_R2_ATOL = 0.1
+R2_COLUMNS = ["R2_LOO"]
 PLATFORM_DEPENDENT = [
     "ml_model_metrics",
     "ml_predictions",
     "ml_feature_importance",
     "ml_forecast_summary",
     "seir_vs_ml_comparison",
+    "waning_sensitivity_ml",
 ]
 PLATFORM_FILE = GOLDEN / "PLATFORM"
 

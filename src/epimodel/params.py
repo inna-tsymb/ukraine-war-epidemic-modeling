@@ -82,6 +82,11 @@ DISEASES = {
     },
 }
 
+# Sensitivity analysis: shorter, literature-based durations of immunity (years) that replace the
+# main-analysis "waning_years" above. With these values pertussis and diphtheria epidemics
+# become explosive (see ml/waning.py), so they are reported as a sensitivity analysis only.
+WANING_SENSITIVITY_YEARS = {"pertussis": 8, "diphtheria": 10, "cholera": 3}
+
 VACCINATION = {
     "MCV1": {
         2014: 57,
@@ -205,13 +210,16 @@ WASH_DEFICIT_FRONTLINE = {
 }
 
 
-# --- Infrastructure damage (World Bank RDNA, $ billions) ---
+# --- Infrastructure damage (World Bank RDNA, cumulative $ billions) ---
+# Each report is assigned to the year in which its coverage period ends:
+# RDNA1 (Feb-Jun 2022) -> 2022, RDNA3 (to Dec 2023) -> 2023, RDNA4 (to Dec 2024) -> 2024.
 INFRA_DAMAGE_BN = {
     2022: 97,
-    2023: 135,
-    2024: 152,
-    2025: 176,
+    2023: 152,
+    2024: 176,
 }
+# RDNA2 covers Feb 2022 - Feb 2023, which ends mid-year, so it is kept as a separate series.
+INFRA_DAMAGE_RDNA2_FEB2023_BN = 135
 
 
 # --- WHO SSA attacks on healthcare ---
@@ -244,10 +252,24 @@ OBSERVED_CASES = {
         2017: 4_782,  # outbreak start
         2018: 53_218,  # peak (WHO/ECDC)
         2019: 57_282,  # continued peak; total 2017-2019 > 115,000
-        2020: 782,  # COVID suppression
-        2021: 46,  # COVID + residual immunity
-        2022: 192,  # invasion disruption
-        2023: 6_025,  # resurgence (PHC)
+        # 2020-2022: no observed data (gap).
+        # 2023-2024: PHC Form 1, 12 months (data/phc_form1_ukraine_2023_2026.csv).
+        # 2025 has only 5 months in Form 1 (955 cases), so it is not a full-year observation.
+        2023: 65,
+        2024: 433,
+    },
+}
+
+
+# Measles values that are NOT observed counts: legacy / ECDC-based / projected figures, kept
+# separate from OBSERVED_CASES and never used for calibration. Values for 2020-2022 have no
+# verified source; 2023 conflicts with PHC Form 1 (65).
+ESTIMATED_CASES = {
+    "measles": {
+        2020: 782,  # legacy, unverified
+        2021: 46,  # legacy, unverified
+        2022: 192,  # legacy, unverified
+        2023: 6_025,  # legacy ("PHC"), conflicts with Form 1
         2024: 15_467,  # estimated from ECDC
         2025: 20_000,  # estimated
         2026: 25_000,  # projected (ECDC: INCREASE trend)

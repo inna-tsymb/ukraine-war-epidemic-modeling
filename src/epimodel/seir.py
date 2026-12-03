@@ -30,6 +30,7 @@ from epimodel.params import (
     BIRTH_RATE,
     DISEASES,
     DISPLACEMENT,
+    ESTIMATED_CASES,
     HEALTHCARE_DISRUPTION,
     INITIAL_IMMUNITY,
     OBSERVED_CASES,
@@ -520,12 +521,14 @@ def calibrate_measles():
     for y in years:
         modeled_raw = model_yearly[y]
         modeled_reported = modeled_raw * calibrated_rf
-        obs = observed.get(y, None)
-        ratio = modeled_reported / obs if obs and obs > 0 else None
+        obs = observed.get(y, float("nan"))
+        estimated = ESTIMATED_CASES["measles"].get(y, float("nan"))
+        ratio = modeled_reported / obs if obs > 0 else None
         rows.append(
             {
                 "Year": y,
                 "Observed_reported": obs,
+                "Estimated_not_observed": estimated,
                 "Modeled_total_infections": int(modeled_raw),
                 "Reporting_fraction": round(calibrated_rf, 4),
                 "Modeled_reported_cases": int(modeled_reported),

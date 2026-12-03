@@ -1,43 +1,43 @@
 disease,disease_uk,feature,feature_uk,importance
-measles,Кір,displacement,Переміщення населення,0.0793210374652183
-measles,Кір,wash_deficit,Дефіцит WASH,0.001626957313429414
-measles,Кір,healthcare_disruption,Руйнування охорони здоров'я,0.01269549203669966
-measles,Кір,vaccination_coverage,Охоплення вакцинацією,0.058249396995930035
-measles,Кір,R_eff,Ефективне R₀,0.8112651886957517
-measles,Кір,year,Рік (тренд),0.032276421442387036
-measles,Кір,war_period,Період війни,0.0045655060505839845
-hepatitis_a,Гепатит А,displacement,Переміщення населення,0.8224020143573836
-hepatitis_a,Гепатит А,wash_deficit,Дефіцит WASH,0.07806568541668253
-hepatitis_a,Гепатит А,healthcare_disruption,Руйнування охорони здоров'я,0.023539046445359396
+measles,Кір,displacement,Переміщення населення,0.08594920237305467
+measles,Кір,wash_deficit,Дефіцит WASH,0.0004884181836172666
+measles,Кір,healthcare_disruption,Руйнування охорони здоров'я,0.013667213808184031
+measles,Кір,vaccination_coverage,Охоплення вакцинацією,0.056500556514006164
+measles,Кір,R_eff,Ефективне R₀,0.8089428049821564
+measles,Кір,year,Рік (тренд),0.03276277234137564
+measles,Кір,war_period,Період війни,0.0016890317976057583
+hepatitis_a,Гепатит А,displacement,Переміщення населення,0.8224020143573733
+hepatitis_a,Гепатит А,wash_deficit,Дефіцит WASH,0.0780656854166906
+hepatitis_a,Гепатит А,healthcare_disruption,Руйнування охорони здоров'я,0.023539046445360718
 hepatitis_a,Гепатит А,vaccination_coverage,Охоплення вакцинацією,0.0
-hepatitis_a,Гепатит А,R_eff,Ефективне R₀,0.0391476127855172
-hepatitis_a,Гепатит А,year,Рік (тренд),0.02323124222261209
-hepatitis_a,Гепатит А,war_period,Період війни,0.013614398772445172
-pertussis,Кашлюк,displacement,Переміщення населення,0.1044421614539375
-pertussis,Кашлюк,wash_deficit,Дефіцит WASH,0.2704854629472456
-pertussis,Кашлюк,healthcare_disruption,Руйнування охорони здоров'я,0.27168261884404166
-pertussis,Кашлюк,vaccination_coverage,Охоплення вакцинацією,0.005597901173073545
-pertussis,Кашлюк,R_eff,Ефективне R₀,0.05892705238678756
-pertussis,Кашлюк,year,Рік (тренд),0.16849790936972758
-pertussis,Кашлюк,war_period,Період війни,0.12036689382518649
-diphtheria,Дифтерія,displacement,Переміщення населення,0.5944920748465314
-diphtheria,Дифтерія,wash_deficit,Дефіцит WASH,0.007375411798816982
-diphtheria,Дифтерія,healthcare_disruption,Руйнування охорони здоров'я,0.04853492038617692
-diphtheria,Дифтерія,vaccination_coverage,Охоплення вакцинацією,0.016701790318325388
-diphtheria,Дифтерія,R_eff,Ефективне R₀,0.16046408764197972
-diphtheria,Дифтерія,year,Рік (тренд),0.1635308314927613
-diphtheria,Дифтерія,war_period,Період війни,0.00890088351540838
-cholera,Холера,displacement,Переміщення населення,0.24497602715243608
-cholera,Холера,wash_deficit,Дефіцит WASH,0.005160383317312267
-cholera,Холера,healthcare_disruption,Руйнування охорони здоров'я,0.026299179424720952
+hepatitis_a,Гепатит А,R_eff,Ефективне R₀,0.039147612785522264
+hepatitis_a,Гепатит А,year,Рік (тренд),0.023231242222608087
+hepatitis_a,Гепатит А,war_period,Період війни,0.013614398772445179
+pertussis,Кашлюк,displacement,Переміщення населення,0.13977745112474796
+pertussis,Кашлюк,wash_deficit,Дефіцит WASH,0.28847399870478146
+pertussis,Кашлюк,healthcare_disruption,Руйнування охорони здоров'я,0.2753905754541383
+pertussis,Кашлюк,vaccination_coverage,Охоплення вакцинацією,0.00423282060492833
+pertussis,Кашлюк,R_eff,Ефективне R₀,0.040731952699432486
+pertussis,Кашлюк,year,Рік (тренд),0.1889046027558384
+pertussis,Кашлюк,war_period,Період війни,0.06248859865613308
+diphtheria,Дифтерія,displacement,Переміщення населення,0.5928678696930457
+diphtheria,Дифтерія,wash_deficit,Дефіцит WASH,0.007375409716731596
+diphtheria,Дифтерія,healthcare_disruption,Руйнування охорони здоров'я,0.05469551274756548
+diphtheria,Дифтерія,vaccination_coverage,Охоплення вакцинацією,0.015727441508156036
+diphtheria,Дифтерія,R_eff,Ефективне R₀,0.15089644707805258
+diphtheria,Дифтерія,year,Рік (тренд),0.16612939083311312
+diphtheria,Дифтерія,war_period,Період війни,0.01230792842333548
+cholera,Холера,displacement,Переміщення населення,0.23456272745377907
+cholera,Холера,wash_deficit,Дефіцит WASH,0.006472870705673264
+cholera,Холера,healthcare_disruption,Руйнування охорони здоров'я,0.023592877792213245
 cholera,Холера,vaccination_coverage,Охоплення вакцинацією,0.0
-cholera,Холера,R_eff,Ефективне R₀,0.07834127148205464
-cholera,Холера,year,Рік (тренд),0.6385275544975206
-cholera,Холера,war_period,Період війни,0.00669558412595536
-polio,Поліомієліт,displacement,Переміщення населення,0.4894325734430076
-polio,Поліомієліт,wash_deficit,Дефіцит WASH,0.015484743627291667
-polio,Поліомієліт,healthcare_disruption,Руйнування охорони здоров'я,0.029471942488949052
-polio,Поліомієліт,vaccination_coverage,Охоплення вакцинацією,0.1287090705212403
-polio,Поліомієліт,R_eff,Ефективне R₀,0.12164024667800645
-polio,Поліомієліт,year,Рік (тренд),0.16280080102981434
-polio,Поліомієліт,war_period,Період війни,0.05246062221169049
+cholera,Холера,R_eff,Ефективне R₀,0.08424197225061485
+cholera,Холера,year,Рік (тренд),0.6434321734028375
+cholera,Холера,war_period,Період війни,0.007697378394881959
+polio,Поліомієліт,displacement,Переміщення населення,0.49003337874835257
+polio,Поліомієліт,wash_deficit,Дефіцит WASH,0.015180493201691484
+polio,Поліомієліт,healthcare_disruption,Руйнування охорони здоров'я,0.03146273573134816
+polio,Поліомієліт,vaccination_coverage,Охоплення вакцинацією,0.12864397196802121
+polio,Поліомієліт,R_eff,Ефективне R₀,0.11912805773862914
+polio,Поліомієліт,year,Рік (тренд),0.16255087591380812
+polio,Поліомієліт,war_period,Період війни,0.05300048669814915

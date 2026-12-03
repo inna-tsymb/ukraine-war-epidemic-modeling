@@ -33,10 +33,15 @@ COMMANDS = {
         "Scenario forecasts 2027-2035 and combined risk",
         "main",
     ),
+    "waning-sensitivity": (
+        "epimodel.pipelines.waning_sensitivity",
+        "Sensitivity of SEIRS and ML results to the waning-immunity assumption",
+        "main",
+    ),
     "explore": ("epimodel.data.exploration", "Exploratory analysis of COVID/SSA data", "main"),
     "pdf": ("epimodel.data.pdf_sources", "Tables and plots from PDF-sourced data", "main"),
 }
-PIPELINE = ["seir", "ml-classical", "ml-advanced", "forecast"]
+PIPELINE = ["seir", "ml-classical", "ml-advanced", "forecast", "waning-sensitivity"]
 
 
 def _run(name):
@@ -49,11 +54,21 @@ def _run(name):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="epimodel", description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--lang",
+        choices=["uk", "en"],
+        default="uk",
+        help="figure language: 'uk' (default) or 'en' (writes <name>_en.png at 300 dpi)",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
     for name, (_, help_, _) in COMMANDS.items():
         sub.add_parser(name, help=help_)
     sub.add_parser("all", help="Run the full pipeline: " + " -> ".join(PIPELINE))
     args = parser.parse_args(argv)
+    if args.lang == "en":
+        from epimodel.plotting import i18n
+
+        i18n.install()
     for name in PIPELINE if args.command == "all" else [args.command]:
         _run(name)
     return 0

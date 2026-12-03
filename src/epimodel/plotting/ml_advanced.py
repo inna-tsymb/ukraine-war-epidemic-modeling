@@ -259,6 +259,10 @@ def plot_tornado(model, train_df):
         deltas_up.append(pct_up)
         deltas_down.append(pct_down)
 
+    pd.DataFrame(
+        {"factor": factors, "pct_change_plus_1sd": deltas_up, "pct_change_minus_1sd": deltas_down}
+    ).to_csv(DATA / "tornado_sensitivity.csv", index=False)
+
     # Sort by absolute range
     ranges = [abs(u - d) for u, d in zip(deltas_up, deltas_down)]
     sort_idx = np.argsort(ranges)

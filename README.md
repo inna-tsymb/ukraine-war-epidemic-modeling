@@ -23,7 +23,9 @@ Set `EPIMODEL_HOME` to use a different root.
 | `epimodel forecast` | Scenario forecasts 2027–2035, combined/pairwise risk |
 | `epimodel explore` | Exploratory analysis of COVID/SSA data (needs input CSVs in `data/`) |
 | `epimodel pdf` | Tables and plots from PDF-sourced figures |
-| `epimodel all` | `seir → ml-classical → ml-advanced → forecast` |
+| `epimodel --lang en <command>` | Same, but figures are saved in English as `<name>_en.png` (300 dpi, colour-blind-safe palette); the Ukrainian `<name>.png` files are untouched |
+| `epimodel waning-sensitivity` | Re-runs forecasts, history and ML with shorter immunity (pertussis 8, diphtheria 10, cholera 3 years) and compares with the main analysis (25 / 25 / 5) |
+| `epimodel all` | `seir → ml-classical → ml-advanced → forecast → waning-sensitivity` |
 
 ## Layout
 
@@ -60,3 +62,19 @@ the output of the original pre-refactor scripts. After an *intentional* change t
 ```bash
 python tests/regenerate_golden.py   # then review `git diff tests/golden` before committing
 ```
+
+## Reproducibility
+
+- All dependencies are pinned in `constraints.txt` (`pip install -c constraints.txt ".[dev,shap]"`);
+  BLAS/OpenMP are forced to one thread (`epimodel/__init__.py`) and every model uses `random_state=42`
+  (Monte Carlo: `default_rng(42)`).
+- SEIR, Ridge and the training tables are identical across platforms (to 1e-6). Gradient Boosting
+  results are not bit-identical across CPU architectures (near-tied splits on 13-78 rows), so the
+  **canonical run is the GitHub Actions job on `ubuntu-latest`, Python 3.12** (CPU model is logged). It uploads
+  `canonical-results` (metrics, forecast summaries, English figures) and `golden-candidate` artifacts.
+- Golden tests compare deterministic tables at rtol 1e-6. Gradient Boosting tables only need matching
+  structure and R² within 0.1, because their exact values vary with the CPU, even between CI runners.
+  The manuscript's Gradient Boosting numbers come from one recorded run: GitHub Actions run 47070591088
+  (ubuntu-latest, Python 3.12), whose artifacts are the current golden references.
+- To adopt a new canonical reference: download `golden-candidate` from the CI run, copy it into
+  `tests/golden/`, and commit.
