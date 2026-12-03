@@ -105,6 +105,9 @@ def train_pooled_model(train_df):
     r2 = r2_score(y_orig, pred_orig)
     mae = mean_absolute_error(y_orig, pred_orig)
     print(f"  Pooled GB (n={len(y)}): R²={r2:.3f}  MAE={mae:.0f}")
+    pd.DataFrame([{"model": "pooled_gb_loo", "n": len(y), "R2": r2, "MAE": mae}]).to_csv(
+        DATA / "ml_pooled_metrics.csv", index=False
+    )
 
     # Per-disease LOO metrics
     for dk in DISEASES:

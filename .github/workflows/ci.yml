@@ -63,6 +63,11 @@ jobs:
             data/forecast_summary.csv
             data/ml_forecast_summary.csv
             data/seir_vs_ml_comparison.csv
+            data/ml_pooled_metrics.csv
+            data/tornado_sensitivity.csv
+            data/shap_values.csv
+            data/ml_feature_importance.csv
+            data/waning_sensitivity_*.csv
             outputs/*_en.png
       - name: Upload golden candidate
         if: matrix.python-version == '3.12'
